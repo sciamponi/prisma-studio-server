@@ -1,4 +1,4 @@
-// PrismaStudio Server v1.0.15 — Node puro, zero dependências.
+// PrismaStudio Server v1.0.16 — Node puro, zero dependências.
 // Editor de páginas com IA: projetos, preview ao vivo e pedidos para a Muse.
 'use strict';
 const http = require('node:http');
@@ -8,7 +8,7 @@ const crypto = require('node:crypto');
 const zlib = require('node:zlib');
 const dns = require('node:dns').promises;
 
-const VERSION = '1.0.15';
+const VERSION = '1.0.16';
 const APP_COLOR = '#a3e635'; // cor do app (lime do painel): as barras usam esta cor
 const ROOT = __dirname;
 const DATA_DIR = path.join(ROOT, 'data');
@@ -1115,7 +1115,7 @@ async function applyUpdate() {
   const backupDir = path.join(DATA_DIR, 'backup-' + new Date().toISOString().replace(/[:.]/g, '-'));
   try {
     fs.mkdirSync(backupDir, { recursive: true });
-    for (const rel of ['server.js', 'package.json', 'install.sh', 'INSTALACAO.md', 'public/index.html']) {
+    for (const rel of ['server.js', 'package.json', 'install.sh', 'INSTALACAO.md', 'public/index.html', 'public/manifest.webmanifest', 'public/service-worker.js', 'public/apple-touch-icon.png', 'public/favicon.ico', 'public/icons/icon-192.png', 'public/icons/icon-512.png', 'public/icons/icon-maskable-192.png', 'public/icons/icon-maskable-512.png']) {
       const src = path.join(ROOT, rel);
       if (fs.existsSync(src)) { fs.mkdirSync(path.dirname(path.join(backupDir, rel)), { recursive: true }); fs.copyFileSync(src, path.join(backupDir, rel)); }
     }
@@ -1152,7 +1152,7 @@ function readBody(req, limit) {
     req.on('error', () => resolve({}));
   });
 }
-const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.md': 'text/plain; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.gif': 'image/gif', '.webp': 'image/webp', '.ico': 'image/x-icon' };
+const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.webmanifest': 'application/manifest+json; charset=utf-8', '.md': 'text/plain; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.gif': 'image/gif', '.webp': 'image/webp', '.ico': 'image/x-icon' };
 // ---------- preview como site de verdade (runtime + editor injetados, nunca salvos nos arquivos) ----------
 const PREVIEW_RUNTIME_JS = [
   '(function(){',
@@ -1258,10 +1258,31 @@ const server = http.createServer(async (req, res) => {
     if (method === 'GET' && (route === '/' || route === '/index.html')) {
       if (pathname !== '/' && !pathname.endsWith('/')) { res.writeHead(302, { Location: base + '/' }); return res.end(); }
       const html = panelHtml(base);
-      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Content-Length': Buffer.byteLength(html) });
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Content-Length': Buffer.byteLength(html), 'Cache-Control': 'no-cache' });
       return res.end(html);
     }
     if (method === 'GET' && route === '/api/health') return sendJson(res, 200, { ok: true, versao: VERSION, version: VERSION, node: process.versions.node });
+
+    // app instalável (PWA): manifesto, service worker e ícones — públicos,
+    // sem login e sem dados, para o navegador conseguir instalar o app.
+    if ((method === 'GET' || method === 'HEAD') && (route === '/manifest.webmanifest' || route === '/service-worker.js' || route === '/apple-touch-icon.png' || route === '/favicon.ico' || route.startsWith('/icons/'))) {
+      const rel = safeRelPath(route.slice(1));
+      const file = rel ? path.join(PUBLIC_DIR, rel) : '';
+      let buf = null;
+      try { if (file && file.startsWith(PUBLIC_DIR)) buf = fs.readFileSync(file); } catch (_) {}
+      if (!buf) return sendJson(res, 404, { ok: false, message: 'Arquivo não encontrado.' });
+      const headers = { 'Content-Type': MIME[path.extname(rel).toLowerCase()] || 'application/octet-stream', 'Content-Length': buf.length };
+      if (route === '/service-worker.js') {
+        headers['Cache-Control'] = 'no-cache';
+        headers['Service-Worker-Allowed'] = (base || '') + '/';
+      } else if (route === '/manifest.webmanifest') {
+        headers['Cache-Control'] = 'public, max-age=3600';
+      } else {
+        headers['Cache-Control'] = 'public, max-age=86400';
+      }
+      res.writeHead(200, headers);
+      return res.end(method === 'HEAD' ? undefined : buf);
+    }
 
     // link público de visualização /v/<token> (sem login, só leitura)
     const viewMatch = route.match(/^\/v\/([a-f0-9]+)(\/.*)?$/);

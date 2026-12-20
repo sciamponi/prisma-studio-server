@@ -4,6 +4,14 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>PrismaStudio — Editor com IA</title>
+<meta name="theme-color" content="#0b0f17" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black" />
+<meta name="apple-mobile-web-app-title" content="Prisma" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <style>
   *{margin:0;padding:0;box-sizing:border-box;scrollbar-width:thin;scrollbar-color:var(--lime,#a3e635) #0b1220}
   ::-webkit-scrollbar{width:10px;height:10px}
@@ -31,38 +39,90 @@
   .auth-card form{display:grid;gap:12px}
   .auth-card .err{color:#fca5a5;font-size:14px;min-height:20px}
   .logo-txt b{color:#fff}.logo-txt span{color:var(--lime)}
-  /* ---------- app ---------- */
+  /* ---------- app: chat-first (v1.0.16) ---------- */
   #appScreen{height:100%;display:none;flex-direction:column}
-  header{display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--panel2);border-bottom:1px solid var(--lime);flex-wrap:wrap}
-  .logo{font-size:20px;font-weight:800;white-space:nowrap}
-  .logo small{display:block;font-size:9px;letter-spacing:.18em;color:var(--muted);font-weight:700}
-  .proj-sel{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:6px 10px;min-width:0}
-  .proj-sel select{border:0;background:transparent;padding:4px;font-size:15px;max-width:220px}
-  .pill{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13px;color:var(--muted);white-space:nowrap}
+  #topBar{display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--panel2);border-bottom:1px solid var(--lime);position:relative;z-index:70}
+  .logo{font-size:17px;font-weight:800;white-space:nowrap}
+  .proj-btn{display:flex;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;min-height:44px;max-width:46vw}
+  .proj-btn #projName{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .pill{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12px;color:var(--muted);white-space:nowrap}
   .pill.on{color:#bbf7d0;border-color:#166534;background:#052e16}
   .spacer{flex:1}
-  #toolbar{display:flex;align-items:center;gap:8px;padding:8px 14px;background:var(--panel2);border-bottom:1px solid var(--line);flex-wrap:wrap}
-  .seg{display:flex;gap:6px}
+  #btnBell,#btnMainMenu{min-width:44px;min-height:44px;position:relative;font-size:17px}
+  #btnPreviewTop{min-height:44px;border-radius:999px}
+  .menu-sheet{position:absolute;top:calc(100% + 6px);right:10px;width:min(320px,calc(100vw - 20px));max-height:78vh;overflow-y:auto;background:var(--panel);border:1px solid var(--lime);border-radius:12px;box-shadow:0 18px 40px rgba(0,0,0,.55);z-index:80;padding:10px}
+  .menu-sheet .menu-status{display:flex;flex-wrap:wrap;gap:6px;padding:4px 4px 10px;border-bottom:1px solid var(--line);margin-bottom:8px}
+  .menu-item{display:flex;align-items:center;gap:10px;width:100%;text-align:left;min-height:48px;padding:11px 10px;border:0;border-radius:8px;background:transparent;color:var(--text);font-size:15px}
+  .menu-item:hover,.menu-item:active{background:#1a2e05;border-left:3px solid var(--lime)}
+  .menu-item .badge{margin-left:auto;background:var(--red);color:#fff;border-radius:999px;min-width:20px;height:20px;font-size:11px;line-height:20px;text-align:center;padding:0 5px}
+  .seg{display:flex;gap:4px}
+  .seg button{min-height:44px;padding:8px 10px;font-size:13px}
   .seg button.on{background:#365314;border-color:#4d7c0f;color:#d9f99d}
   .seg button.on-blue{background:var(--blue);border-color:var(--blue);color:#fff}
-  #btnGithub.on{color:#bbf7d0;border-color:#166534;background:#052e16}
-  main{flex:1;display:grid;grid-template-columns:232px minmax(0,1fr) minmax(0,1fr) 330px;min-height:0}
-  body.visual main{grid-template-columns:232px minmax(0,2fr) 330px}
-  body.visual #panelCode{display:none}
-  .col{border-right:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;min-height:0;min-width:0}
-  .col:last-child{border-right:0}
+  /* telas */
+  #screens{flex:1;display:flex;min-height:0}
+  .screen{display:none;flex-direction:column;flex:1;min-height:0;min-width:0;background:var(--panel)}
+  .screen.on{display:flex}
+  /* chat */
+  #chatScroll{flex:1;overflow-y:auto;padding:14px 12px;min-height:0;background:#0a0f1c}
+  #chatMsgs{display:flex;flex-direction:column;gap:8px;max-width:760px;margin:0 auto}
+  .msg{border-radius:14px;padding:10px 13px 7px;font-size:15px;line-height:1.5;max-width:85%;white-space:pre-wrap;word-break:break-word;font-weight:500}
+  .msg.user{align-self:flex-end;background:#14532d;color:#ecfdf5;border-bottom-right-radius:4px}
+  .msg.ai{align-self:flex-start;background:#16213a;border:1px solid var(--line);border-bottom-left-radius:4px}
+  .msg .hora{display:block;text-align:right;font-size:11px;color:#9fb3cc;margin-top:4px;font-weight:500}
+  .msg.user .hora{color:#bbf7d0}
+  .msg pre{background:#060a13;border:1px solid var(--line);border-radius:6px;padding:10px;overflow:auto;font-size:12px;margin-top:8px;max-height:220px}
+  .msg .copy{margin-top:8px;min-height:44px;font-size:12px}
+  .applied-card{align-self:flex-start;background:#052e16;border:1px solid #166534;border-radius:12px;padding:12px;max-width:85%}
+  .applied-card p{font-size:14px;color:#bbf7d0;margin-bottom:8px}
+  .applied-card button{min-height:44px;width:100%}
+  .welcome-chips{display:flex;flex-direction:column;gap:8px;align-self:flex-start;max-width:85%}
+  .welcome-chips button{text-align:left;min-height:48px;border-radius:999px;padding:10px 16px;background:#16213a}
+  #queueBar{display:none;gap:6px;flex-wrap:wrap;padding:8px 12px;border-top:1px solid var(--lime);background:var(--panel2);font-size:12px}
+  #queueBar.show{display:flex}
+  .qchip{border:1px solid var(--line);border-radius:999px;padding:5px 10px;color:var(--muted);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .qchip.now{color:#d9f99d;border-color:var(--lime);background:#1a2e05}
+  .qchip.next{color:#a5f3fc;border-color:#155e75;background:#083344}
+  .chat-wrap{position:relative;background:var(--panel2)}
+  #btnSug{min-width:48px;min-height:48px;font-size:20px;line-height:1;border-radius:50%}
+  .sug-menu{position:absolute;bottom:calc(100% + 6px);right:10px;width:min(320px,calc(100vw - 24px));max-height:60vh;overflow-y:auto;background:var(--panel);border:1px solid var(--lime);border-radius:12px;box-shadow:0 18px 40px rgba(0,0,0,.55);z-index:60;padding:8px}
+  .sug-menu h4{margin:8px 6px 4px;font-size:11px;letter-spacing:.08em;color:var(--lime)}
+  .sug-menu .sug-title{font-size:13px;color:var(--text);margin:2px 6px 4px}
+  .sug-item{display:flex;align-items:center;gap:8px;width:100%;text-align:left;min-height:44px;padding:10px;border:0;border-radius:8px;background:transparent;color:var(--text);font-size:13px}
+  .sug-item:hover,.sug-item:active{background:#1a2e05;border-left:3px solid var(--lime)}
+  .sug-colors{display:flex;gap:8px;padding:6px 10px 10px}
+  .sug-dot{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);padding:0}
+  #sugHint{padding:0 12px 8px;font-size:12px;color:var(--muted)}
+  #chatForm{display:flex;gap:8px;padding:10px 12px;align-items:flex-end}
+  #chatInput{flex:1;min-width:0;border-radius:999px;padding:13px 18px;min-height:48px}
+  #btnSend{min-width:48px;min-height:48px;border-radius:50%;font-size:17px}
+  /* preview */
+  #previewBar{display:flex;gap:6px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--lime);background:var(--panel2);flex-wrap:wrap}
+  #previewBar .url{flex:1 1 100%;order:5;background:#0b1220;border:1px solid var(--line);border-radius:6px;padding:8px 12px;font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #btnPublish{min-height:44px}
+  #previewScroll{flex:1;overflow:auto;background:#060a13;min-height:0}
+  #previewFrame{border:0;background:#fff;width:100%;height:100%;display:block;margin:0 auto}
+  #previewFrame.tablet{width:768px}#previewFrame.mobile{width:390px}
+  #visualPanel{display:none;padding:12px;border-bottom:1px solid var(--line);background:var(--panel2)}
+  body.visual #visualPanel{display:block}
+  #visualPanel .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  #visualPanel label{font-size:12px;color:var(--muted);display:grid;gap:5px}
+  /* editor */
+  #editorBar{display:flex;gap:6px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--lime);background:var(--panel2);flex-wrap:wrap}
+  #editorBar button{min-height:44px}
+  #editorMain{flex:1;display:flex;min-height:0;position:relative}
+  #panelFiles{width:240px;border-right:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;min-height:0}
   .col-head{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--lime);border-left:3px solid var(--lime);font-size:14px}
   .col-head .spacer{flex:1}
   .col-body{flex:1;overflow:auto;padding:10px 12px;min-height:0}
-  /* arquivos */
-  .file-item{display:flex;align-items:center;gap:8px;padding:9px 8px;border-radius:6px;cursor:pointer;font-size:14px;min-height:40px}
+  .file-item{display:flex;align-items:center;gap:8px;padding:9px 8px;border-radius:6px;cursor:pointer;font-size:14px;min-height:44px}
   .file-item:hover{background:#16213a}
   .file-item.on{background:#1d2c4d;color:#fff}
   .folder{color:var(--muted);font-size:13px;padding:8px 8px 2px;font-weight:700}
   .tree-sub{margin-left:14px}
   .side-sec{border-top:1px solid var(--lime);padding:10px 12px}
   .side-sec h4{font-size:13px;color:var(--lime);margin-bottom:8px;border-left:3px solid var(--lime);padding-left:8px}
-  /* código */
+  #panelCode{flex:1;display:flex;flex-direction:column;min-width:0;min-height:0}
   #tabs{display:flex;gap:4px;padding:6px 8px 0;overflow-x:auto;background:var(--panel2)}
   .tab{border:1px solid var(--line);border-bottom:0;border-radius:6px 6px 0 0;padding:8px 12px;font-size:13px;cursor:pointer;white-space:nowrap;background:#0b1220;color:var(--muted);min-height:44px;display:flex;align-items:center}
   .tab.on{background:var(--panel);color:#fff;box-shadow:inset 0 2px 0 var(--lime)}
@@ -75,47 +135,9 @@
   #editor{position:relative;width:100%;min-height:100%;overflow:hidden;background:transparent;border:0;outline:none;resize:none;color:transparent;caret-color:#fff}
   #editor::selection{background:rgba(37,99,235,.45)}
   .tk-tag{color:#7dd3fc}.tk-attr{color:#fbbf24}.tk-str{color:#86efac}.tk-com{color:#93a7c4;font-style:italic}.tk-kw{color:#f472b6}.tk-num{color:#fca5a5}
-  #codeFoot{display:flex;gap:16px;padding:7px 12px;border-top:1px solid var(--lime);font-size:12px;color:var(--muted);background:var(--panel2)}
-  /* preview */
-  #previewBar{display:flex;gap:8px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--lime);background:var(--panel2)}
-  #previewBar .url{flex:1;background:#0b1220;border:1px solid var(--line);border-radius:6px;padding:9px 12px;font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  #previewScroll{flex:1;overflow:auto;background:#060a13;min-height:0}
-  #previewFrame{border:0;background:#fff;width:100%;height:100%;display:block;margin:0 auto}
-  #previewFrame.tablet{width:768px}#previewFrame.mobile{width:390px}
-  #visualPanel{display:none;padding:12px;border-bottom:1px solid var(--line);background:var(--panel2)}
-  body.visual #visualPanel{display:block}
-  #visualPanel .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  #visualPanel label{font-size:12px;color:var(--muted);display:grid;gap:5px}
-  /* IA */
-  #queueBar{display:flex;gap:6px;flex-wrap:wrap;padding:9px 12px;border-bottom:1px solid var(--lime);background:var(--panel2);font-size:12px}
-  .qchip{border:1px solid var(--line);border-radius:999px;padding:5px 10px;color:var(--muted);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .qchip.now{color:#d9f99d;border-color:var(--lime);background:#1a2e05}
-  .qchip.next{color:#a5f3fc;border-color:#155e75;background:#083344}
-  .ai-cards{display:grid;gap:8px;margin-bottom:12px}
-  .ai-card{display:flex;gap:10px;align-items:center;text-align:left;width:100%;padding:12px}
-  .ai-card small{display:block;color:var(--muted);font-weight:500;font-size:12px}
-  #chatMsgs{display:flex;flex-direction:column;gap:10px}
-  .msg{border-radius:6px;padding:11px 12px;font-size:14px;line-height:1.55;max-width:92%;white-space:pre-wrap;word-break:break-word;font-weight:500}
-  .msg.user{align-self:flex-end;background:var(--blue);color:#fff}
-  .msg.ai{align-self:flex-start;background:#16213a;border:1px solid var(--line)}
-  .msg pre{background:#060a13;border:1px solid var(--line);border-radius:6px;padding:10px;overflow:auto;font-size:12px;margin-top:8px;max-height:220px}
-  .msg .copy{margin-top:8px;min-height:36px;font-size:12px}
-  .chat-wrap{position:relative}
-  #btnSug{min-width:44px;min-height:44px;font-size:20px;line-height:1}
-  .sug-menu{position:absolute;bottom:calc(100% + 6px);right:10px;width:min(320px,calc(100vw - 24px));max-height:60vh;overflow-y:auto;background:var(--panel);border:1px solid var(--lime);border-radius:12px;box-shadow:0 18px 40px rgba(0,0,0,.55);z-index:60;padding:8px}
-  .sug-menu h4{margin:8px 6px 4px;font-size:11px;letter-spacing:.08em;color:var(--lime)}
-  .sug-menu .sug-title{font-size:13px;color:var(--text);margin:2px 6px 4px}
-  .sug-item{display:flex;align-items:center;gap:8px;width:100%;text-align:left;min-height:44px;padding:10px;border:0;border-radius:8px;background:transparent;color:var(--text);font-size:13px}
-  .sug-item:hover,.sug-item:active{background:#1a2e05;border-left:3px solid var(--lime)}
-  .sug-colors{display:flex;gap:8px;padding:6px 10px 10px}
-  .sug-dot{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);padding:0}
-  #sugHint{padding:0 12px 8px;font-size:12px;color:var(--muted)}
-  #chatForm{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--lime)}
-  #chatForm input{flex:1;min-width:0}
-  /* rodapé */
-  footer{display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--panel2);border-top:1px solid var(--lime);flex-wrap:wrap;font-size:13px}
-  footer .cnt{color:var(--muted)}
+  #codeFoot{display:flex;gap:14px;padding:7px 12px;border-top:1px solid var(--lime);font-size:12px;color:var(--muted);background:var(--panel2);flex-wrap:wrap;align-items:center}
   #unsaved{color:var(--yellow);display:none}
+  .file-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
   /* modal / toast */
   #modalBack{position:fixed;inset:0;background:rgba(2,6,16,.72);display:none;align-items:flex-start;justify-content:center;padding:18px;z-index:80;overflow:auto}
   #modalBack.open{display:flex}
@@ -144,32 +166,25 @@
   #tourBtns{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
   #tourBtns button{min-height:44px;flex:1}
   #tourSkipRow{margin-top:10px}
+  /* desktop: chat + preview lado a lado */
+  @media (min-width:1024px){
+    #screens{display:grid;grid-template-columns:400px minmax(0,1fr)}
+    #scrChat{display:flex;border-right:1px solid var(--line)}
+    #scrPreview,#scrEditor{grid-column:2}
+    .back-chat{display:none}
+    #btnPreviewTop{display:none}
+  }
   /* mobile */
-  #tabbar{display:none}
-  @media (max-width:900px){
-    main{grid-template-columns:1fr}
-    body.visual main{grid-template-columns:1fr}
-    .col{display:none;border-right:0}
-    .col.active{display:flex}
-    header{gap:8px;padding:8px 10px}
-    .logo small{display:none}
-    .proj-sel select{max-width:130px}
-    #tabbar{display:flex;background:var(--panel2);border-top:1px solid var(--lime)}
-    #tabbar button{flex:1;border:0;border-radius:0;background:transparent;min-height:56px;font-size:13px;color:var(--muted)}
-    #tabbar button.on{color:var(--lime);background:#16213a}
-    footer{padding:6px 10px;gap:6px}
-    footer .hide-m{display:none}
+  @media (max-width:1023px){
+    #panelFiles{display:none;position:absolute;inset:0 auto 0 0;width:min(300px,85vw);z-index:40;box-shadow:18px 0 40px rgba(0,0,0,.5)}
+    #panelFiles.open{display:flex}
     #visualPanel .grid{grid-template-columns:1fr}
     button{min-height:44px}
-    .file-item{min-height:44px}
-    .msg .copy{min-height:44px}
-    #btnBell,#btnSettings,#btnRefresh,#btnFull,#btnNewFile,#btnUndoTop,#btnRedoTop,#btnZoomIn,#btnZoomOut{min-width:44px}
-    .pill{padding:6px 10px;font-size:12px}
     #modal{padding:16px}
     .code-big{font-size:18px}
-    #toolbar{gap:6px;padding:8px 10px}
+    .logo{font-size:15px}
+    .msg{max-width:92%}
   }
-  .file-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 </style>
 </head>
 <body>
@@ -204,67 +219,90 @@
       <div class="err" id="changeErr"></div>
       <button class="btn-blue" type="submit">Criar minha senha</button>
     </form>
+    <button class="btn-lime btn-install" id="btnInstallAuth" type="button" style="display:none">📲 Instalar app no celular</button>
   </div>
 </div>
 
 <div id="appScreen">
-  <header>
-    <div class="logo"><span class="logo-txt"><b>Prisma</b><span>Studio</span></span><small>BUILD WITHOUT LIMITS</small></div>
-    <div class="proj-sel"><span>📁</span><select id="projectSelect" aria-label="Selecionar projeto"></select></div>
-    <button class="btn-lime" id="btnNew">＋ Novo</button>
-    <button class="btn-cyan" id="btnImport">🌐 Importar Site</button>
+  <header id="topBar">
+    <div class="logo"><span class="logo-txt"><b>Prisma</b><span>Studio</span></span></div>
+    <button class="proj-btn" id="btnProject" aria-haspopup="menu">📁 <span id="projName">Projeto</span> ▾</button>
+    <select id="projectSelect" aria-label="Selecionar projeto" style="display:none"></select>
     <span class="spacer"></span>
-    <span class="pill" id="connPill">○ Aguardando conexão</span>
-    <span class="pill" id="userChip" style="display:none"></span>
-    <button id="btnBell" aria-label="Notificações" style="position:relative">🔔<span id="bellBadge" style="display:none;position:absolute;top:-6px;right:-6px;background:var(--red);color:#fff;border-radius:999px;min-width:20px;height:20px;font-size:11px;line-height:20px;text-align:center;padding:0 5px"></span></button>
-    <button id="btnSettings" aria-label="Configurações" style="position:relative">⚙<span id="masterBadge" style="display:none;position:absolute;top:-6px;right:-6px;background:var(--red);color:#fff;border-radius:999px;min-width:20px;height:20px;font-size:11px;line-height:20px;text-align:center;padding:0 5px"></span></button>
-    <button id="btnLogout">Sair</button>
+    <button class="btn-lime" id="btnPreviewTop">👁️ Preview</button>
+    <button id="btnBell" aria-label="Notificações">🔔<span id="bellBadge" style="display:none;position:absolute;top:-6px;right:-6px;background:var(--red);color:#fff;border-radius:999px;min-width:20px;height:20px;font-size:11px;line-height:20px;text-align:center;padding:0 5px"></span></button>
+    <button id="btnMainMenu" aria-label="Menu" aria-haspopup="menu">⋯</button>
+    <div class="menu-sheet" id="mainMenu" role="menu" style="display:none">
+      <div class="menu-status">
+        <span class="pill" id="connPill">○ Aguardando conexão</span>
+        <span class="pill" id="userChip" style="display:none"></span>
+        <span class="pill" id="deployPill">Deploy: não conectado</span>
+      </div>
+      <button class="menu-item" id="mEditor">⌨ Arquivos e código</button>
+      <button class="menu-item" id="btnGithub">🐙 GitHub</button>
+      <button class="menu-item" id="btnSync">🔄 Sincronizar</button>
+      <button class="menu-item" id="btnConnect">✦ Conectar com a Muse</button>
+      <button class="menu-item" id="btnNew">＋ Novo projeto</button>
+      <button class="menu-item" id="btnImport">🌐 Importar Site</button>
+      <button class="menu-item" id="mShare">👥 Compartilhar projeto</button>
+      <button class="menu-item" id="mViewLink">🔗 Link de visualização</button>
+      <button class="menu-item" id="btnConnOpen">🔌 Conexões</button>
+      <button class="menu-item" id="btnLogs">📋 Logs</button>
+      <button class="menu-item" id="btnSettings">⚙ Configurações<span class="badge" id="masterBadge" style="display:none"></span></button>
+      <button class="menu-item btn-install" id="btnInstall" type="button" style="display:none">📲 Instalar app no celular</button>
+      <button class="menu-item" id="btnLogout">Sair</button>
+    </div>
   </header>
   <div id="viewAsBanner" style="display:none;background:#3b2f0b;border-bottom:1px solid var(--lime);color:#fde68a;padding:8px 14px;font-size:13px;align-items:center;gap:10px"><span id="viewAsTxt" style="flex:1"></span><button id="viewAsExit">Sair da visualização</button></div>
 
-  <div id="toolbar">
-    <div class="seg" id="deviceSeg">
-      <button data-device="desktop" class="on">🖥 Desktop</button>
-      <button data-device="tablet">▣ Tablet</button>
-      <button data-device="mobile">📱 Mobile</button>
-    </div>
-    <div class="seg" id="modeSeg">
-      <button data-mode="visual">Visual</button>
-      <button data-mode="code" class="on-blue">Código</button>
-    </div>
-    <span class="spacer"></span>
-    <span class="pill" id="deployPill">Deploy: não conectado</span>
-    <button class="btn-blue" id="btnPublish">🚀 Publicar</button>
-    <button id="btnGithub" title="GitHub">🐙 GitHub</button>
-    <button id="btnSync" title="Sincronizar">🔄 Sincronizar</button>
-    <button id="btnUndoTop" title="Desfazer">↩</button>
-    <button id="btnRedoTop" title="Refazer">↪</button>
-  </div>
-
-  <main id="mainGrid">
-    <aside class="col" id="panelFiles">
-      <div class="col-head"><b>Arquivos</b><span class="spacer"></span><button id="btnNewFile" title="Novo arquivo">＋</button></div>
-      <div style="padding:10px 12px 0"><input id="fileSearch" placeholder="Buscar arquivo…" style="width:100%" /></div>
-      <div class="col-body" id="fileTree"></div>
-      <div class="side-sec"><h4>ESTRUTURA DO PROJETO</h4><div class="small" id="projInfo">—</div><button id="btnShare" style="margin-top:8px;display:none">👥 Compartilhar</button> <button id="btnViewLink" style="margin-top:8px">🔗 Link de visualização</button></div>
-      <div class="side-sec"><h4>CONEXÕES</h4><div class="small" id="connSummary">—</div><button id="btnConnOpen" style="margin-top:8px">Gerenciar conexões</button></div>
-    </aside>
-
-    <section class="col" id="panelCode">
-      <div id="tabs"></div>
-      <div id="editorWrap">
-        <div id="lineNumbers">1</div>
-        <div id="codeScroll"><pre id="hl" aria-hidden="true"></pre><textarea id="editor" spellcheck="false" aria-label="Editor de código"></textarea></div>
+  <div id="screens">
+    <section class="screen on" id="scrChat" aria-label="Conversa com a Prisma AI">
+      <div id="chatScroll"><div id="chatMsgs"></div></div>
+      <div id="queueBar"></div>
+      <div class="chat-wrap">
+        <div id="sugHint" style="display:none">Toque em ⋯ para ver sugestões</div>
+        <form id="chatForm"><input id="chatInput" placeholder="Peça um site ou uma mudança…" autocomplete="off" /><button type="button" id="btnSug" aria-label="Sugestões" aria-haspopup="menu">⋯</button><button class="btn-blue" id="btnSend" type="submit" aria-label="Enviar">➤</button></form>
+        <div class="sug-menu" id="sugMenu" role="menu" style="display:none">
+          <div class="sug-title"><b>Sugestões rápidas</b></div>
+          <h4>SEÇÕES</h4>
+          <button class="sug-item" data-send="Crie uma seção de depoimentos">Crie uma seção de depoimentos</button>
+          <button class="sug-item" data-send="Adicione planos e preços">Adicione planos e preços</button>
+          <button class="sug-item" data-send="Adicione uma galeria">Adicione uma galeria</button>
+          <button class="sug-item" data-send="Adicione um formulário de contato">Adicione um formulário de contato</button>
+          <button class="sug-item" data-send="Adicione serviços">Adicione serviços</button>
+          <button class="sug-item" data-send="Crie um FAQ">Crie um FAQ</button>
+          <button class="sug-item" data-send="Adicione uma seção sobre">Adicione uma seção sobre</button>
+          <h4>AÇÕES RÁPIDAS</h4>
+          <button class="sug-item" data-send="Botão de WhatsApp">Botão de WhatsApp</button>
+          <button class="sug-item" data-send="Mude a cor para verde">Mude a cor para verde</button>
+          <div class="sug-colors">
+            <button class="sug-dot" data-cor="verde" aria-label="Cor verde" style="background:#16a34a"></button>
+            <button class="sug-dot" data-cor="azul" aria-label="Cor azul" style="background:#2563eb"></button>
+            <button class="sug-dot" data-cor="rosa" aria-label="Cor rosa" style="background:#db2777"></button>
+            <button class="sug-dot" data-cor="roxo" aria-label="Cor roxo" style="background:#7c3aed"></button>
+          </div>
+          <button class="sug-item" id="sugTitle">Trocar o título</button>
+        </div>
       </div>
-      <div id="codeFoot"><span id="footFile">—</span><span id="footPos">Ln 1, Col 1</span><span>UTF-8</span><span id="footLang">HTML</span></div>
     </section>
 
-    <section class="col" id="panelPreview">
+    <section class="screen" id="scrPreview" aria-label="Preview do site">
       <div id="previewBar">
+        <button class="back-chat" id="btnBackChatP">← Conversa</button>
+        <div class="seg" id="deviceSeg">
+          <button data-device="desktop" class="on" aria-label="Desktop">🖥</button>
+          <button data-device="tablet" aria-label="Tablet">▣</button>
+          <button data-device="mobile" aria-label="Mobile">📱</button>
+        </div>
+        <div class="seg" id="modeSeg">
+          <button data-mode="visual">Visual</button>
+          <button data-mode="code" class="on-blue">Código</button>
+        </div>
+        <button id="btnRefresh" title="Atualizar preview" aria-label="Atualizar preview">↻</button>
+        <button id="btnFull" title="Abrir em tela cheia" aria-label="Abrir em tela cheia">⛶</button>
+        <button class="btn-blue" id="btnPublish">🚀 Publicar</button>
         <span class="url" id="previewUrl">preview</span>
-        <span id="unsavedNote" style="display:none;color:var(--yellow);font-size:12px;white-space:nowrap">Alterações não salvas — salve para ver no preview</span>
-        <button id="btnRefresh" title="Atualizar preview">↻</button>
-        <button id="btnFull" title="Abrir em tela cheia">⛶</button>
+        <span id="unsavedNote" style="display:none;color:var(--yellow);font-size:12px">Alterações não salvas — salve para ver no preview</span>
       </div>
       <div id="visualPanel">
         <p class="small" style="margin-bottom:10px">Toque numa seção para editar, arrastar ou fechar.</p>
@@ -279,65 +317,36 @@
       <div id="previewScroll"><iframe id="previewFrame" title="Preview do projeto"></iframe></div>
     </section>
 
-    <aside class="col" id="panelAi">
-      <div class="col-head"><b>✦ Prisma AI</b><span class="spacer"></span><button id="btnConnect" class="btn-lime">Conectar com a Muse</button></div>
-      <div id="queueBar"><span class="qchip">Fila vazia</span></div>
-      <div class="col-body">
-        <p style="font-size:16px;margin-bottom:4px">Olá! Como posso ajudar?</p>
-        <p class="small" style="margin-bottom:12px">Posso criar, editar, explicar, corrigir e implementar funcionalidades no seu projeto. Pedidos simples aplicam na hora; os demais entram na fila para a Muse. As barras do site usam a cor do app.</p>
-        <div class="ai-cards">
-          <button class="ai-card" id="cardPlan">📋<span><b>Planejar</b><small>Analisa e cria um plano</small></span></button>
-          <button class="ai-card" id="cardBuild">🔨<span><b>Buildar</b><small>Aplica as alterações</small></span></button>
-          <button class="ai-card" id="cardSync">🔄<span><b>Sincronizar</b><small>Sincroniza com GitHub/Vercel</small></span></button>
+    <section class="screen" id="scrEditor" aria-label="Arquivos e código">
+      <div id="editorBar">
+        <button class="back-chat" id="btnBackChatE">← Conversa</button>
+        <button id="btnFilesToggle">📁 Arquivos</button>
+        <button id="btnUndoTop" title="Desfazer" aria-label="Desfazer">↩</button>
+        <button id="btnRedoTop" title="Refazer" aria-label="Refazer">↪</button>
+        <button id="btnZoomOut" aria-label="Diminuir fonte">−</button><span id="zoomLbl">100%</span><button id="btnZoomIn" aria-label="Aumentar fonte">＋</button>
+        <span class="spacer"></span>
+        <span id="unsaved">● Não salvo</span>
+        <button class="btn-green" id="btnSave">✓ Salvar</button>
+      </div>
+      <div id="editorMain">
+        <aside id="panelFiles">
+          <div class="col-head"><b>Arquivos</b><span class="spacer"></span><button id="btnNewFile" title="Novo arquivo" aria-label="Novo arquivo">＋</button></div>
+          <div style="padding:10px 12px 0"><input id="fileSearch" placeholder="Buscar arquivo…" style="width:100%" /></div>
+          <div class="col-body" id="fileTree"></div>
+          <div class="side-sec"><h4>ESTRUTURA DO PROJETO</h4><div class="small" id="projInfo">—</div><button id="btnShare" style="margin-top:8px;display:none">👥 Compartilhar</button> <button id="btnViewLink" style="margin-top:8px">🔗 Link de visualização</button></div>
+          <div class="side-sec"><h4>CONEXÕES</h4><div class="small" id="connSummary">—</div></div>
+        </aside>
+        <div id="panelCode">
+          <div id="tabs"></div>
+          <div id="editorWrap">
+            <div id="lineNumbers">1</div>
+            <div id="codeScroll"><pre id="hl" aria-hidden="true"></pre><textarea id="editor" spellcheck="false" aria-label="Editor de código"></textarea></div>
+          </div>
+          <div id="codeFoot"><span id="footFile">—</span><span id="footPos">Ln 1, Col 1</span><span>UTF-8</span><span id="footLang">HTML</span><span>Logs <span id="cntLogs">0</span></span><span>Erros <span id="cntErr">0</span></span><span style="display:none">Console <span id="cntConsole">0</span></span><button id="btnUndo">Desfazer</button><button id="btnRedo">Refazer</button></div>
         </div>
-        <div id="chatMsgs"></div>
-        <div id="sugHint" style="display:none">Toque em ⋯ para ver sugestões</div>
       </div>
-      <div class="chat-wrap">
-      <form id="chatForm"><input id="chatInput" placeholder="Digite um comando ou sua dúvida…" autocomplete="off" /><button type="button" id="btnSug" aria-label="Sugestões" aria-haspopup="menu">⋯</button><button class="btn-blue" type="submit" aria-label="Enviar">➤</button></form>
-      <div class="sug-menu" id="sugMenu" role="menu" style="display:none">
-        <div class="sug-title"><b>Sugestões rápidas</b></div>
-        <h4>SEÇÕES</h4>
-        <button class="sug-item" data-send="Crie uma seção de depoimentos">Crie uma seção de depoimentos</button>
-        <button class="sug-item" data-send="Adicione planos e preços">Adicione planos e preços</button>
-        <button class="sug-item" data-send="Adicione uma galeria">Adicione uma galeria</button>
-        <button class="sug-item" data-send="Adicione um formulário de contato">Adicione um formulário de contato</button>
-        <button class="sug-item" data-send="Adicione serviços">Adicione serviços</button>
-        <button class="sug-item" data-send="Crie um FAQ">Crie um FAQ</button>
-        <button class="sug-item" data-send="Adicione uma seção sobre">Adicione uma seção sobre</button>
-        <h4>AÇÕES RÁPIDAS</h4>
-        <button class="sug-item" data-send="Botão de WhatsApp">Botão de WhatsApp</button>
-        <button class="sug-item" data-send="Mude a cor para verde">Mude a cor para verde</button>
-        <div class="sug-colors">
-          <button class="sug-dot" data-cor="verde" aria-label="Cor verde" style="background:#16a34a"></button>
-          <button class="sug-dot" data-cor="azul" aria-label="Cor azul" style="background:#2563eb"></button>
-          <button class="sug-dot" data-cor="rosa" aria-label="Cor rosa" style="background:#db2777"></button>
-          <button class="sug-dot" data-cor="roxo" aria-label="Cor roxo" style="background:#7c3aed"></button>
-        </div>
-        <button class="sug-item" id="sugTitle">Trocar o título</button>
-      </div>
-      </div>
-    </aside>
-  </main>
-
-  <footer>
-    <button id="btnLogs">Logs <span class="cnt" id="cntLogs">0</span></button>
-    <span class="cnt hide-m">Console <span id="cntConsole">0</span></span>
-    <span class="cnt">Erros <span id="cntErr">0</span></span>
-    <span class="spacer"></span>
-    <button id="btnZoomOut">−</button><span id="zoomLbl">100%</span><button id="btnZoomIn">＋</button>
-    <button id="btnUndo" class="hide-m">Desfazer</button>
-    <button id="btnRedo" class="hide-m">Refazer</button>
-    <button class="btn-green" id="btnSave">✓ Salvar</button>
-    <span id="unsaved">● Alterações não salvas</span>
-  </footer>
-
-  <nav id="tabbar">
-    <button data-tab="panelFiles">📁 Arquivos</button>
-    <button data-tab="panelCode" class="on">⌨ Código</button>
-    <button data-tab="panelPreview">👁 Preview</button>
-    <button data-tab="panelAi">✦ IA</button>
-  </nav>
+    </section>
+  </div>
 </div>
 
 <div id="modalBack"><div id="modal" role="dialog" aria-modal="true"></div></div>
@@ -364,7 +373,7 @@ const state = {
   dirty: false, device: 'desktop', mode: 'code', zoom: 13, currentPreviewPath: 'index.html',
   undo: {}, redo: {}, messages: [], pedidos: [], conexao: null, connections: [],
   settings: null, lastMsgId: '', logs: [], errCount: 0, consoleCount: 0, pollTimer: null,
-  user: null, viewAs: null, notifSeen: {}, melhorias: [], melhoriasPrev: {}
+  user: null, viewAs: null, notifSeen: {}, melhorias: [], melhoriasPrev: {}, screen: 'chat', showAppliedCard: false
 };
 function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 function toast(msg, err){
@@ -494,6 +503,7 @@ async function startApp(){
     if (qp.get('git') === 'ok') { toast('GitHub conectado ✓'); openSync(); }
     else if (qp.get('git') === 'erro') { toast(qp.get('motivo') || 'A conexão com o GitHub não deu certo.', true); openSync(); }
     if (qp.get('git')) history.replaceState(null, '', location.pathname);
+    showScreen('chat');
     if (state.projects.length) await loadProject(state.projects[0].id);
     refreshMasterBadge();
     refreshBell();
@@ -504,7 +514,7 @@ async function startApp(){
 function renderProjectSelect(){
   const sel = $('projectSelect');
   sel.innerHTML = state.projects.map(p => '<option value="' + p.id + '">' + esc(p.name) + '</option>').join('');
-  if (state.project) sel.value = state.project.id;
+  if (state.project) { sel.value = state.project.id; $('projName').textContent = state.project.name; }
 }
 $('projectSelect').addEventListener('change', e => loadProject(Number(e.target.value)));
 async function loadProject(id, keepFile){
@@ -779,11 +789,11 @@ $('deviceSeg').addEventListener('click', e => {
 });
 $('modeSeg').addEventListener('click', e => {
   const b = e.target.closest('[data-mode]'); if (!b) return;
-  state.mode = b.dataset.mode;
-  document.body.classList.toggle('visual', state.mode === 'visual');
+  if (b.dataset.mode === 'code') { state.mode = 'code'; document.body.classList.remove('visual'); showScreen('editor'); return; }
+  state.mode = 'visual';
+  document.body.classList.add('visual');
   document.querySelectorAll('#modeSeg button').forEach(x => x.classList.toggle('on-blue', x === b));
-  if (state.mode === 'visual') { fillVisual(); switchTab('panelPreview'); }
-  updatePreview();
+  fillVisual(); showScreen('preview'); updatePreview();
 });
 function fillVisual(){
   const html = state.buffers['index.html'] || '';
@@ -819,18 +829,39 @@ $('btnVisualApply').addEventListener('click', async () => {
   } catch(e){ toast(e.message, true); }
 });
 // ---------- chat / pedidos / fila ----------
+function horaMsg(m){
+  if (!m.criadoEm) return '';
+  const d = new Date(m.criadoEm);
+  return isNaN(d) ? '' : d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+}
 function renderMessages(){
   const box = $('chatMsgs');
-  box.innerHTML = state.messages.map(m => {
+  let html = '';
+  if (!state.messages.length) {
+    html += '<div class="msg ai">Oi! 👋 Me peça um site — por exemplo: \'crie um site para uma borracharia com serviços e WhatsApp\'. Eu construo, você vê no Preview e publica se gostar.</div>';
+    html += '<div class="welcome-chips">' +
+      '<button data-welcome="Crie um site para uma borracharia com serviços e WhatsApp">🔧 Criar site de borracharia</button>' +
+      '<button data-welcome="Adicione planos e preços">💲 Adicionar planos e preços</button>' +
+      '<button data-welcome="Mude a cor para verde">🎨 Trocar a cor do site</button></div>';
+  }
+  html += state.messages.map(m => {
     let h = '<div class="msg ' + (m.role === 'user' ? 'user' : 'ai') + '">' + esc(m.texto);
     if (m.codigo) h += '<pre>' + esc(m.codigo) + '</pre><button class="copy" data-copy="' + esc(m.id) + '">Copiar código</button>';
+    const hora = horaMsg(m);
+    if (hora) h += '<span class="hora">' + hora + '</span>';
     return h + '</div>';
   }).join('');
+  if (state.showAppliedCard) {
+    html += '<div class="applied-card"><p>✅ Aplicado! Quer ver como ficou?</p><button class="btn-lime" data-ver-preview="1">👁️ Ver no Preview</button></div>';
+  }
+  box.innerHTML = html;
   box.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', () => {
     const m = state.messages.find(x => x.id === b.dataset.copy);
     if (m) copyText(m.codigo);
   }));
-  box.scrollTop = box.scrollHeight;
+  box.querySelectorAll('[data-welcome]').forEach(b => b.addEventListener('click', () => sendPedido(b.dataset.welcome)));
+  box.querySelectorAll('[data-ver-preview]').forEach(b => b.addEventListener('click', () => { state.showAppliedCard = false; renderMessages(); showScreen('preview'); }));
+  $('chatScroll').scrollTop = $('chatScroll').scrollHeight;
 }
 function copyText(t){
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(() => toast('Copiado ✓')).catch(() => toast('Não consegui copiar — seleciona e copia manualmente.', true));
@@ -840,7 +871,8 @@ function renderQueue(){
   const bar = $('queueBar');
   const ativos = state.pedidos.filter(p => p.status === 'em_construcao' || p.status === 'pendente' || p.status === 'aguardando_chave')
     .sort((a, b) => (a.posicao || 99) - (b.posicao || 99));
-  if (!ativos.length) { bar.innerHTML = '<span class="qchip">Fila vazia — manda um pedido ✦</span>'; return; }
+  if (!ativos.length) { bar.innerHTML = ''; bar.classList.remove('show'); return; }
+  bar.classList.add('show');
   bar.innerHTML = ativos.map(p => {
     const label = p.status === 'aguardando_chave' ? '⏳ Aguardando chave de IA' : (p.fila === 'fazendoAgora' ? '🔨 Fazendo agora' : (p.fila === 'proxima' ? '⏭️ Próxima' : 'Na fila #' + (p.posicao || '')));
     const cls = p.fila === 'fazendoAgora' ? 'now' : (p.fila === 'proxima' ? 'next' : '');
@@ -943,9 +975,6 @@ $('sugTitle').addEventListener('click', () => {
   $('chatInput').value = 'Troque o título para ';
   $('chatInput').focus();
 });
-$('cardBuild').addEventListener('click', () => { switchTab('panelAi'); $('chatInput').focus(); });
-$('cardPlan').addEventListener('click', () => sendPedido('Planeje o próximo passo deste projeto: o que melhorar primeiro e em que ordem.'));
-$('cardSync').addEventListener('click', openSync);
 async function refreshFromServer(force){
   if (!state.project) return;
   const r = await api('GET', 'api/projects/' + state.project.id);
@@ -959,7 +988,7 @@ async function refreshFromServer(force){
     }
     if (state.activeFile && !dirtyPaths.includes(state.activeFile)) $('editor').value = state.buffers[state.activeFile] || '';
     renderTree(); renderTabs(); syncEditorView(); updateDirty(); renderProjInfo(); updatePreview(); fillVisual();
-    if (versionChanged) toast(dirtyPaths.length ? 'A Muse atualizou o projeto (suas edições não salvas foram mantidas)' : 'Muse atualizou seu projeto ✓');
+    if (versionChanged) { state.showAppliedCard = true; toast(dirtyPaths.length ? 'A Muse atualizou o projeto (suas edições não salvas foram mantidas)' : 'Muse atualizou seu projeto ✓'); }
   }
   state.messages = r.messages || []; state.pedidos = r.pedidos || [];
   state.lastMsgId = state.messages.length ? state.messages[state.messages.length - 1].id : '';
@@ -1673,16 +1702,14 @@ async function openSettings(focus){
 
 // ---------- tour guiado ----------
 const TOUR_STEPS = [
-  { sel: null, tab: null, titulo: '🎓 Bem-vinda ao PrismaStudio!', texto: 'Aqui você cria sites conversando: pede pra Muse, vê o resultado no preview e publica. Este tour rápido mostra cada parte — leva menos de 1 minuto.' },
-  { sel: '#btnNew', tab: 'panelFiles', titulo: '📁 Seus projetos', texto: 'No topo você troca de projeto. Com ＋ Novo você cria um site novo (landing, loja, portfólio ou em branco) e com Importar Site traz um site que já existe.' },
-  { sel: '#panelCode', tab: 'panelCode', titulo: '⌨ Arquivos e código', texto: 'À esquerda ficam os arquivos do projeto e no meio o editor de código, com cores, abas e salvamento automático do rascunho. O botão ✓ Salvar (ou Ctrl+S) grava e atualiza o preview.' },
-  { sel: '#panelPreview', tab: 'panelPreview', titulo: '👁 Preview como um site', texto: 'O preview é o site funcionando de verdade: você clica nos links e navega entre as páginas. Nos botões Desktop, Tablet e Mobile você confere como fica em cada tela.' },
-  { sel: '#modeSeg', tab: 'panelPreview', titulo: '✏️ Modo Visual', texto: 'No modo Visual você toca numa seção do site para editar os textos, arrastar para mudar a ordem ou fechar a seção — sem mexer no código.' },
-  { sel: '#panelAi', tab: 'panelAi', titulo: '✦ Prisma AI: peça pra Muse', texto: 'Escreve o que você quer (ex.: "crie uma página para uma borracharia") e a Muse constrói, um pedido por vez — a fila aparece no topo do chat. O botão ⋯ guarda sugestões rápidas.' },
-  { sel: '#btnPublish', tab: null, titulo: '🚀 Publicar', texto: 'Quando o site estiver pronto, o Publicar coloca ele no ar pelo seu Automatiza Deploy (tem até o teste grátis), pelo GitHub ou baixando o ZIP.' },
-  { sel: '#btnGithub', tab: null, titulo: '🐙 GitHub', texto: 'Clicando no GitHub você conecta sua conta (autorização, Google ou CLI) e publica o código do projeto no seu repositório.' },
-  { sel: '#btnSettings', tab: null, titulo: '⚙ Configurações', texto: 'Na engrenagem ficam: a conexão com a Muse, o chat 💡 Melhorias (peça melhorias no próprio PrismaStudio), a 👑 Área Master (usuários e acessos), suas chaves e a atualização do sistema.' },
-  { sel: '#btnBell', tab: null, titulo: '🔔 Notificações', texto: 'O sininho avisa quando um pedido fica pronto, quando um site é publicado e quando sai atualização. Pronto — agora é só pedir seu primeiro site no chat da Prisma AI!' }
+  { sel: null, screen: 'chat', titulo: '🎓 Bem-vinda ao PrismaStudio!', texto: 'Aqui você cria sites conversando, igual a um chat: pede pra Muse, toca em Preview pra ver o site e publica se gostar. Este tour rápido mostra cada parte.' },
+  { sel: '#chatForm', screen: 'chat', titulo: '💬 Converse pra criar', texto: 'Escreve o que você quer (ex.: "crie um site para uma borracharia") e a Muse constrói, um pedido por vez. O botão ⋯ ao lado do enviar guarda sugestões rápidas.' },
+  { sel: '#btnPreviewTop', screen: 'chat', titulo: '👁️ Preview', texto: 'Toca em Preview para ver o site funcionando de verdade, em tela cheia. Quando um pedido é aplicado, aparece um cartão no chat pra você ver na hora.' },
+  { sel: '#btnPublish', screen: 'preview', titulo: '🚀 Publicar se gostar', texto: 'Gostou do site? O Publicar coloca ele no ar pelo seu Automatiza Deploy (tem até o teste grátis), pelo GitHub ou baixando o ZIP.' },
+  { sel: '#modeSeg', screen: 'preview', titulo: '✏️ Visual e Código', texto: 'No modo Visual você toca numa seção do site para editar, arrastar ou fechar. Em Código abre o editor com os arquivos do projeto.' },
+  { sel: '#btnProject', screen: 'chat', titulo: '📁 Seus projetos', texto: 'Toca no nome do projeto para trocar de site, criar um novo ou importar um site que já existe.' },
+  { sel: '#btnMainMenu', screen: 'chat', titulo: '⋯ Menu', texto: 'No menu ⋯ ficam GitHub, sincronizar, compartilhar, conexões, logs e as ⚙ Configurações — onde moram a conexão com a Muse, o chat 💡 Melhorias, a 👑 Área Master, suas chaves e a atualização.' },
+  { sel: '#btnBell', screen: 'chat', titulo: '🔔 Notificações', texto: 'O sininho avisa quando um pedido fica pronto, quando um site é publicado e quando sai atualização. Pronto — agora é só pedir seu primeiro site no chat!' }
 ];
 let tourIdx = -1;
 function tourMobile(){ return window.innerWidth <= 900; }
@@ -1700,7 +1727,7 @@ function endTour(){
 function showTourStep(){
   const step = TOUR_STEPS[tourIdx];
   if (!step) return endTour();
-  if (tourMobile() && step.tab) switchTab(step.tab);
+  if (step.screen) showScreen(step.screen);
   $('tourProg').textContent = 'Passo ' + (tourIdx + 1) + ' de ' + TOUR_STEPS.length;
   $('tourTitle').textContent = step.titulo;
   $('tourText').textContent = step.texto;
@@ -1736,14 +1763,93 @@ $('tourSkip').addEventListener('click', endTour);
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('tourBack').classList.contains('open')) endTour(); });
 window.addEventListener('resize', () => { if (tourIdx >= 0) positionTour(TOUR_STEPS[tourIdx]); });
 
-// ---------- abas mobile ----------
-function switchTab(id){
-  document.querySelectorAll('#tabbar button').forEach(b => b.classList.toggle('on', b.dataset.tab === id));
-  document.querySelectorAll('.col').forEach(c => c.classList.toggle('active', c.id === id));
+// ---------- telas (chat-first) ----------
+function showScreen(name){
+  state.screen = name;
+  const desktop = window.innerWidth >= 1024;
+  $('scrChat').classList.toggle('on', desktop || name === 'chat');
+  $('scrPreview').classList.toggle('on', name === 'preview' || (desktop && name === 'chat'));
+  $('scrEditor').classList.toggle('on', name === 'editor');
+  if (name === 'preview') updatePreview();
+  if (name === 'editor') syncEditorView();
 }
-$('tabbar').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) switchTab(b.dataset.tab); });
-switchTab('panelCode');
+function switchTab(id){
+  if (id === 'panelPreview') return showScreen('preview');
+  if (id === 'panelCode') return showScreen('editor');
+  if (id === 'panelFiles') { showScreen('editor'); $('panelFiles').classList.add('open'); return; }
+  return showScreen('chat');
+}
+function fecharMainMenu(){ $('mainMenu').style.display = 'none'; }
+$('btnMainMenu').addEventListener('click', e => {
+  e.stopPropagation();
+  $('mainMenu').style.display = $('mainMenu').style.display === 'none' ? 'block' : 'none';
+});
+document.addEventListener('click', e => {
+  if ($('mainMenu').style.display !== 'none' && !e.target.closest('#mainMenu') && !e.target.closest('#btnMainMenu')) fecharMainMenu();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') fecharMainMenu(); });
+$('mainMenu').addEventListener('click', e => { if (e.target.closest('button')) fecharMainMenu(); });
+$('mEditor').addEventListener('click', () => showScreen('editor'));
+$('mShare').addEventListener('click', openShare);
+$('mViewLink').addEventListener('click', openViewLink);
+$('btnPreviewTop').addEventListener('click', () => showScreen('preview'));
+$('btnBackChatP').addEventListener('click', () => showScreen('chat'));
+$('btnBackChatE').addEventListener('click', () => showScreen('chat'));
+$('btnFilesToggle').addEventListener('click', () => $('panelFiles').classList.toggle('open'));
+$('btnProject').addEventListener('click', () => {
+  openModal(modalHead('📁 Seus projetos') +
+    '<div>' + state.projects.map(pr => '<div class="conn-item"><div class="grow"><b>' + esc(pr.name) + '</b>' + (state.project && pr.id === state.project.id ? ' <span class="small">(aberto)</span>' : '') + '<br><span class="small">versão v' + pr.version + '</span></div><button data-openproj="' + pr.id + '">Abrir</button></div>').join('') + '</div>' +
+    '<div class="row"><button class="btn-lime" id="projNew">＋ Novo projeto</button><button class="btn-cyan" id="projImport">🌐 Importar Site</button><button onclick="closeModal()">Fechar</button></div>');
+  document.querySelectorAll('[data-openproj]').forEach(b => b.addEventListener('click', async () => { closeModal(); await loadProject(Number(b.dataset.openproj)); showScreen('chat'); }));
+  $('projNew').addEventListener('click', () => $('btnNew').click());
+  $('projImport').addEventListener('click', () => $('btnImport').click());
+});
+window.addEventListener('resize', () => showScreen(state.screen));
+showScreen('chat');
 setZoom(13);
+
+// ---------- app instalável (PWA) ----------
+let deferredInstall = null;
+function isStandaloneApp(){ return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true; }
+function isIosDevice(){ return /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); }
+function refreshInstallButtons(){
+  const show = !isStandaloneApp();
+  ['btnInstall', 'btnInstallAuth'].forEach(id => { const b = $(id); if (b) b.style.display = show ? '' : 'none'; });
+}
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredInstall = e; refreshInstallButtons(); });
+window.addEventListener('appinstalled', () => { deferredInstall = null; refreshInstallButtons(); toast('App instalado ✓ Abre pelo ícone Prisma na tela inicial.'); });
+function showInstallHelp(){
+  const steps = isIosDevice()
+    ? '<li>Toque no botão <b>Compartilhar</b> ⬆️ do Safari.</li><li>Escolha <b>Adicionar à Tela de Início</b>.</li><li>Toque em <b>Adicionar</b> — o ícone <b>Prisma</b> aparece na sua tela.</li>'
+    : '<li>Abra o menu <b>⋮</b> do navegador (Chrome).</li><li>Escolha <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.</li><li>Confirme — o ícone <b>Prisma</b> aparece na sua tela.</li>';
+  openModal(modalHead('📲 Instalar o PrismaStudio') +
+    '<p class="small">Instale para abrir o painel como aplicativo, direto pelo ícone na tela do celular — sem procurar o endereço toda vez.</p>' +
+    '<ol class="install-steps">' + steps + '</ol>' + modalCloseRow());
+}
+async function installApp(){
+  if (isStandaloneApp()) { refreshInstallButtons(); return; }
+  if (deferredInstall) {
+    const ev = deferredInstall; deferredInstall = null;
+    ev.prompt();
+    try { const choice = await ev.userChoice; if (choice && choice.outcome === 'accepted') { refreshInstallButtons(); return; } } catch(_){}
+  }
+  showInstallHelp();
+}
+['btnInstall', 'btnInstallAuth'].forEach(id => { const b = $(id); if (b) b.addEventListener('click', installApp); });
+refreshInstallButtons();
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('service-worker.js').then(reg => {
+      reg.addEventListener('updatefound', () => {
+        const nw = reg.installing; if (!nw) return;
+        nw.addEventListener('statechange', () => {
+          if (nw.state === 'installed' && navigator.serviceWorker.controller) toast('Nova versão do app pronta — recarrega a página para usar ✓');
+        });
+      });
+    }).catch(() => {});
+  });
+}
+
 initAuth();
 </script>
 </body>

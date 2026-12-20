@@ -31,6 +31,14 @@ um pedido por vez, em fila visível.
 4. Para publicar no GitHub: ⚙ → GitHub, cola seu token do GitHub (fica só
    no servidor) e usa o botão **Publicar no GitHub** no card Sincronizar.
 
+## Usar como app no celular
+O painel é instalável como aplicativo (PWA): abre o endereço no Chrome do
+celular, toca em **📲 Instalar app** no topo do painel e confirma — o ícone
+**Prisma** fica na tela inicial e abre em tela cheia, sem barra do navegador.
+No iPhone/iPad (Safari): **Compartilhar → Adicionar à Tela de Início**.
+O app guarda só a casca do painel para abrir rápido; projetos, pedidos e
+login continuam vindo do servidor, como sempre.
+
 ## Atualizar
 - **Pela engrenagem**: ⚙ → Atualização → Verificar atualização → Atualizar
   agora. A pasta `data/` e o `.env` são preservados; o servidor reinicia
