@@ -1,4 +1,4 @@
-// PrismaStudio Server v1.0.10 — Node puro, zero dependências.
+// PrismaStudio Server v1.0.15 — Node puro, zero dependências.
 // Editor de páginas com IA: projetos, preview ao vivo e pedidos para a Muse.
 'use strict';
 const http = require('node:http');
@@ -8,7 +8,7 @@ const crypto = require('node:crypto');
 const zlib = require('node:zlib');
 const dns = require('node:dns').promises;
 
-const VERSION = '1.0.10';
+const VERSION = '1.0.15';
 const APP_COLOR = '#a3e635'; // cor do app (lime do painel): as barras usam esta cor
 const ROOT = __dirname;
 const DATA_DIR = path.join(ROOT, 'data');
@@ -173,7 +173,7 @@ function sessionSid(token) { return crypto.createHash('sha256').update(String(to
 // ---------- usuários, papéis e Área Master ----------
 function publicUser(u) {
   if (!u) return null;
-  return { id: u.id, login: u.login, nome: u.nome, papel: u.papel, bloqueado: !!u.bloqueado, tempSenha: !!u.tempSenha, ultimoAcesso: u.ultimoAcesso || '', criadoEm: u.criadoEm || '', chaves: userKeys(u), uso: usageNow(u), temGithubProprio: !!u.githubToken, temDeployProprio: !!u.deployToken, sugHintSeen: !!u.sugHintSeen };
+  return { id: u.id, login: u.login, nome: u.nome, papel: u.papel, bloqueado: !!u.bloqueado, tempSenha: !!u.tempSenha, ultimoAcesso: u.ultimoAcesso || '', criadoEm: u.criadoEm || '', chaves: userKeys(u), uso: usageNow(u), temGithubProprio: !!u.githubToken, temDeployProprio: !!u.deployToken, sugHintSeen: !!u.sugHintSeen, tourVisto: !!u.tourVisto };
 }
 function userKeys(u) {
   const c = (u && u.chaves) || {};
@@ -513,8 +513,9 @@ function applyLocalPedido(proj, textoRaw) {
       return done('Troquei o título principal para "' + novo + '".', '<h1>' + escHtml(novo) + '</h1>');
     }
   }
-  // cor / tema
+  // cor / tema (se o pedido também pede uma seção, aplica a cor e continua para a seção)
   const cores = { azul: '#2563eb', verde: '#16a34a', rosa: '#db2777', roxo: '#7c3aed', vermelho: '#dc2626', laranja: '#ea580c' };
+  let corNota = '';
   if (/cor|tema|escuro|claro/.test(t)) {
     const cssF = getFile(proj.id, 'css/styles.css');
     if (cssF) {
@@ -525,7 +526,13 @@ function applyLocalPedido(proj, textoRaw) {
       }
       if (/\bclaro\b/.test(t)) { css = css.replace(/background:\s*#0b1220/, 'background: #f6f8fc').replace(/color:\s*#e2e8f0/, 'color: #16213a'); mudou = mudou || 'tema claro'; }
       if (/\bescuro\b/.test(t)) { css = css.replace(/background:\s*#f6f8fc/, 'background: #0b1220').replace(/color:\s*#16213a/, 'color: #e2e8f0'); mudou = mudou || 'tema escuro'; }
-      if (mudou) { saveFile(proj.id, 'css/styles.css', css); return done('Apliquei o ' + mudou + ' no site.', '--accent atualizado em css/styles.css'); }
+      if (mudou) {
+        saveFile(proj.id, 'css/styles.css', css);
+        currentAppColor = appColorFor(proj);
+        const querSecao = /depoimento|plano|preco|preço|assinatura|galeria|foto|imagem|contato|formulario|formulário|orcamento|orçamento|servico|serviço|faq|pergunta|duvida|dúvida|whatsapp|zap|sobre/.test(t);
+        if (!querSecao) return done('Apliquei o ' + mudou + ' no site.', '--accent atualizado em css/styles.css');
+        corNota = 'Apliquei o ' + mudou + '. ';
+      }
     }
   }
   if (/depoimento/.test(t)) {
@@ -539,7 +546,18 @@ function applyLocalPedido(proj, textoRaw) {
   </div>
 </section>`);
     resposta = 'Criei a seção de depoimentos com três avaliações. É só trocar os textos pelos depoimentos reais.';
-  } else if (/plano|preco|preço|valor|assinatura/.test(t)) {
+  } else if (/servico|serviço/.test(t)) {
+    snippet = sectionSnippet(`<section class="ps-section" id="servicos" data-prisma-secao="servicos-${sid()}">
+  <h2>Nossos serviços</h2>
+  <p class="ps-sub">Soluções completas para o que você precisa.</p>
+  <div class="ps-grid">
+    <div class="ps-card"><h3>Serviço 1</h3><p>Descrição curta do primeiro serviço e o benefício para o cliente.</p></div>
+    <div class="ps-card"><h3>Serviço 2</h3><p>Descrição curta do segundo serviço e o benefício para o cliente.</p></div>
+    <div class="ps-card"><h3>Serviço 3</h3><p>Descrição curta do terceiro serviço e o benefício para o cliente.</p></div>
+  </div>
+</section>`);
+    resposta = 'Criei a seção de serviços com três cards. Troque pelos seus serviços reais quando quiser.';
+  } else if (/plano|preco|preço|assinatura/.test(t)) {
     snippet = sectionSnippet(`<section class="ps-section" id="planos" data-prisma-secao="planos-${sid()}">
   <h2>Planos e preços</h2>
   <p class="ps-sub">Escolha o plano ideal para você. Sem taxa escondida.</p>
@@ -569,17 +587,6 @@ function applyLocalPedido(proj, textoRaw) {
   </form>
 </section>`);
     resposta = 'Criei a seção de contato com formulário (nome, WhatsApp e mensagem).';
-  } else if (/servico|serviço/.test(t)) {
-    snippet = sectionSnippet(`<section class="ps-section" id="servicos" data-prisma-secao="servicos-${sid()}">
-  <h2>Nossos serviços</h2>
-  <p class="ps-sub">Soluções completas para o que você precisa.</p>
-  <div class="ps-grid">
-    <div class="ps-card"><h3>Serviço 1</h3><p>Descrição curta do primeiro serviço e o benefício para o cliente.</p></div>
-    <div class="ps-card"><h3>Serviço 2</h3><p>Descrição curta do segundo serviço e o benefício para o cliente.</p></div>
-    <div class="ps-card"><h3>Serviço 3</h3><p>Descrição curta do terceiro serviço e o benefício para o cliente.</p></div>
-  </div>
-</section>`);
-    resposta = 'Criei a seção de serviços com três cards. Troque pelos seus serviços reais quando quiser.';
   } else if (/faq|pergunta|duvida|dúvida/.test(t)) {
     snippet = sectionSnippet(`<section class="ps-section" id="faq" data-prisma-secao="faq-${sid()}">
   <h2>Perguntas frequentes</h2>
@@ -609,7 +616,7 @@ function applyLocalPedido(proj, textoRaw) {
   if (!snippet) return null;
   html = insertBeforeBody(html, snippet);
   saveFile(proj.id, 'index.html', html);
-  return done(resposta, snippet.slice(0, 1200));
+  return done(corNota + resposta, snippet.slice(0, 1200));
 }
 
 // ---------- pedidos / fila ----------
@@ -1162,7 +1169,7 @@ const SECTION_EDITOR_CSS = '.ps-ed-sel{outline:2px solid #a3e635!important;outli
   '#ps-ed-ind{position:absolute;left:0;right:0;height:4px;background:#a3e635;z-index:99998;display:none;pointer-events:none}' +
   '#ps-ed-pop{position:fixed;z-index:100000;display:none;background:#0f172a;border:1px solid #a3e635;border-radius:6px;padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.55);font-family:system-ui,sans-serif;color:#e8eef7;width:min(320px,92vw)}' +
   '#ps-ed-pop label{display:block;font-size:12px;color:#a8b6c8;margin:8px 0 4px}' +
-  '#ps-ed-pop input{width:100%;box-sizing:border-box;padding:11px;border-radius:6px;border:1px solid #1f2b42;background:#0b1220;color:#e8eef7;font-size:15px}' +
+  '#ps-ed-pop input{width:100%;box-sizing:border-box;padding:11px;border-radius:6px;border:1px solid #1f2b42;background:#0b1220;color:#e8eef7;font-size:16px}' +
   '#ps-ed-pop .row{display:flex;gap:8px;margin-top:12px}' +
   '[contenteditable="true"]{outline:2px dashed #a3e635;outline-offset:2px}';
 const SECTION_EDITOR_JS = [
@@ -1388,6 +1395,9 @@ const server = http.createServer(async (req, res) => {
       const contato = String(body.contato || '').trim();
       const mensagem = String(body.mensagem || '').trim();
       if (!nome || !contato) return sendJson(res, 400, { ok: false, message: 'Preenche seu nome e um WhatsApp ou e-mail para a administradora te responder.' });
+      const contatoNorm = contato.toLowerCase().replace(/\s+/g, '');
+      const jaPendente = db.accessRequests.find(x => x.status === 'pendente' && String(x.contato || '').toLowerCase().replace(/\s+/g, '') === contatoNorm);
+      if (jaPendente) return sendJson(res, 200, { ok: true, message: 'Sua solicitação já foi recebida ✓ A administradora vai te responder nesse contato — não precisa enviar de novo.' });
       const r = { id: ++db.counters.accessRequest, nome: nome.slice(0, 80), contato: contato.slice(0, 120), mensagem: mensagem.slice(0, 500), status: 'pendente', nota: '', criadoEm: nowIso() };
       db.accessRequests.push(r); saveDb();
       addAccessLog('solicitacao', '', 'Nova solicitação de acesso: ' + nome);
@@ -1499,8 +1509,8 @@ const server = http.createServer(async (req, res) => {
       for (const [t, s] of Object.entries(db.sessions)) {
         const rec = typeof s === 'number' ? { userId: 0, exp: s, criadoEm: 0, ip: '' } : s;
         if (!rec.exp || rec.exp < Date.now()) continue;
-        const u = db.users.find(x => x.id === rec.userId) || db.users.find(x => x.papel === 'master');
-        list.push({ sid: sessionSid(t), usuario: u ? { id: u.id, nome: u.nome, login: u.login, papel: u.papel } : null, desde: rec.criadoEm ? new Date(rec.criadoEm).toISOString() : '', ip: maskIp(rec.ip), atual: current ? current.token === t : false });
+        const u = db.users.find(x => x.id === rec.userId) || null;
+        list.push({ sid: sessionSid(t), usuario: u ? { id: u.id, nome: u.nome, login: u.login, papel: u.papel } : { id: 0, nome: 'Sessão antiga', login: '', papel: '' }, desde: rec.criadoEm ? new Date(rec.criadoEm).toISOString() : '', ip: maskIp(rec.ip), atual: current ? current.token === t : false });
       }
       return sendJson(res, 200, { ok: true, sessions: list });
     }
@@ -1595,6 +1605,12 @@ const server = http.createServer(async (req, res) => {
       user.sugHintSeen = !!body.seen; saveDb();
       return sendJson(res, 200, { ok: true });
     }
+    if (method === 'POST' && route === '/api/me/tour') {
+      if (!requireAuth()) return;
+      const body = await readBody(req);
+      user.tourVisto = !!body.visto; saveDb();
+      return sendJson(res, 200, { ok: true, tourVisto: !!user.tourVisto });
+    }
     if (method === 'GET' && route === '/api/notifications') {
       if (!requireAuth()) return;
       const mine = db.notifications.filter(n => n.userId === user.id).slice().reverse();
@@ -1671,7 +1687,7 @@ const server = http.createServer(async (req, res) => {
       return res.end();
     }
     if (method === 'GET' && route === '/auth/github/callback') {
-      if (!authed) { res.writeHead(302, { Location: base + '/' }); return res.end(); }
+      if (!authed) { res.writeHead(302, { Location: base + '/?git=erro&motivo=' + encodeURIComponent('Sua sessão expirou durante a autorização. Entra de novo e autoriza outra vez.') }); return res.end(); }
       const back = (qs) => { res.writeHead(302, { Location: base + '/?' + qs }); return res.end(); };
       const code = String(url.searchParams.get('code') || '');
       const state = String(url.searchParams.get('state') || '');
