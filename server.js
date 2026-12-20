@@ -1,4 +1,4 @@
-// PrismaStudio Server v1.0.9 — Node puro, zero dependências.
+// PrismaStudio Server v1.0.10 — Node puro, zero dependências.
 // Editor de páginas com IA: projetos, preview ao vivo e pedidos para a Muse.
 'use strict';
 const http = require('node:http');
@@ -8,7 +8,7 @@ const crypto = require('node:crypto');
 const zlib = require('node:zlib');
 const dns = require('node:dns').promises;
 
-const VERSION = '1.0.9';
+const VERSION = '1.0.10';
 const APP_COLOR = '#a3e635'; // cor do app (lime do painel): as barras usam esta cor
 const ROOT = __dirname;
 const DATA_DIR = path.join(ROOT, 'data');

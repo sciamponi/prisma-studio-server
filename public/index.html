@@ -71,10 +71,10 @@
   #lineNumbers{padding:12px 8px;text-align:right;color:#5b6b82;font:13px/1.55 ui-monospace,Menlo,Consolas,monospace;overflow:hidden;user-select:none;min-width:44px;border-right:1px solid var(--line)}
   #codeScroll{flex:1;position:relative;overflow:auto}
   #hl,#editor{font:13px/1.55 ui-monospace,Menlo,Consolas,monospace;padding:12px;white-space:pre;tab-size:2}
-  #hl{position:absolute;inset:0;pointer-events:none;color:#dbe7f5}
-  #editor{position:relative;width:100%;min-height:100%;background:transparent;border:0;outline:none;resize:none;color:transparent;caret-color:#fff}
+  #hl{position:absolute;top:0;left:0;margin:0;min-width:100%;min-height:100%;pointer-events:none;color:#dbe7f5}
+  #editor{position:relative;width:100%;min-height:100%;overflow:hidden;background:transparent;border:0;outline:none;resize:none;color:transparent;caret-color:#fff}
   #editor::selection{background:rgba(37,99,235,.45)}
-  .tk-tag{color:#7dd3fc}.tk-attr{color:#fbbf24}.tk-str{color:#86efac}.tk-com{color:#64748b;font-style:italic}.tk-kw{color:#f472b6}.tk-num{color:#fca5a5}
+  .tk-tag{color:#7dd3fc}.tk-attr{color:#fbbf24}.tk-str{color:#86efac}.tk-com{color:#93a7c4;font-style:italic}.tk-kw{color:#f472b6}.tk-num{color:#fca5a5}
   #codeFoot{display:flex;gap:16px;padding:7px 12px;border-top:1px solid var(--lime);font-size:12px;color:var(--muted);background:var(--panel2)}
   /* preview */
   #previewBar{display:flex;gap:8px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--lime);background:var(--panel2)}
@@ -565,17 +565,38 @@ $('btnNewFile').addEventListener('click', () => {
 // ---------- editor ----------
 function langOf(p){ if (/\.html?$/.test(p)) return 'HTML'; if (/\.css$/.test(p)) return 'CSS'; if (/\.js$/.test(p)) return 'JavaScript'; if (/\.json$/.test(p)) return 'JSON'; return 'Texto'; }
 function highlight(code, p){
-  let s = esc(code);
-  s = s.replace(/(&lt;!--[\s\S]*?--&gt;|\/\*[\s\S]*?\*\/|\/\/[^\n]*)/g, '<span class="tk-com">$1</span>');
-  s = s.replace(/(&quot;[^&]*?&quot;|&#39;[^&]*?&#39;|"[^"\n]*"|'[^'\n]*')/g, '<span class="tk-str">$1</span>');
-  if (langOf(p) === 'HTML') {
-    s = s.replace(/(&lt;\/?)([a-zA-Z][\w-]*)/g, '$1<span class="tk-tag">$2</span>');
-    s = s.replace(/([\w-]+)=/g, '<span class="tk-attr">$1</span>=');
-  } else {
-    s = s.replace(/\b(const|let|var|function|return|if|else|for|while|new|class|import|export|await|async)\b/g, '<span class="tk-kw">$1</span>');
-    s = s.replace(/\b(\d+(?:\.\d+)?(?:px|em|rem|%|s)?)\b/g, '<span class="tk-num">$1</span>');
+  // Tokenizador de passagem única sobre o texto já escapado:
+  // cada trecho é classificado uma vez só, então os <span> inseridos
+  // nunca são reprocessados pelas regras seguintes.
+  const lang = langOf(p);
+  const s = esc(code);
+  const reCom = /&lt;!--[\s\S]*?--&gt;|\/\*[\s\S]*?\*\/|\/\/[^\n]*/y;
+  const reStr = /"[^"\n]*"|'[^'\n]*'|`[^`]*`/y;
+  const reTag = /&lt;\/?[a-zA-Z][\w-]*/y;
+  const reEnt = /&(?:amp|lt|gt);/y;
+  const reAttr = /[\w-]+(?==)/y;
+  const reProp = /[\w-]+(?=\s*:)/y;
+  const reKw = /\b(?:const|let|var|function|return|if|else|for|while|new|class|import|export|await|async|true|false|null)\b/y;
+  const reNum = /\b\d+(?:\.\d+)?(?:px|em|rem|%|vh|vw|ms|s)?\b/y;
+  let out = '', i = 0, inTag = false, m;
+  const hit = re => { re.lastIndex = i; m = re.exec(s); return m; };
+  while (i < s.length) {
+    if (hit(reCom)) { out += '<span class="tk-com">' + m[0] + '</span>'; i += m[0].length; continue; }
+    if (hit(reStr)) { out += '<span class="tk-str">' + m[0] + '</span>'; i += m[0].length; continue; }
+    if (lang === 'HTML' && hit(reTag)) {
+      const open = m[0].startsWith('&lt;/') ? '&lt;/' : '&lt;';
+      out += open + '<span class="tk-tag">' + m[0].slice(open.length) + '</span>';
+      inTag = true; i += m[0].length; continue;
+    }
+    if (s.startsWith('&gt;', i)) { out += '&gt;'; inTag = false; i += 4; continue; }
+    if (hit(reEnt)) { out += m[0]; i += m[0].length; continue; }
+    if (inTag && hit(reAttr)) { out += '<span class="tk-attr">' + m[0] + '</span>'; i += m[0].length; continue; }
+    if (lang === 'CSS' && hit(reProp)) { out += '<span class="tk-attr">' + m[0] + '</span>'; i += m[0].length; continue; }
+    if (lang !== 'HTML' && hit(reKw)) { out += '<span class="tk-kw">' + m[0] + '</span>'; i += m[0].length; continue; }
+    if (hit(reNum)) { out += '<span class="tk-num">' + m[0] + '</span>'; i += m[0].length; continue; }
+    out += s[i]; i++;
   }
-  return s + '\n';
+  return out + '\n';
 }
 function renderTabs(){
   $('tabs').innerHTML = state.openTabs.map(p =>
@@ -596,6 +617,8 @@ function setActiveFile(p){
 function syncEditorView(){
   const ed = $('editor');
   $('hl').innerHTML = highlight(ed.value, state.activeFile);
+  ed.style.height = 'auto'; ed.style.height = ed.scrollHeight + 'px';
+  $('hl').style.width = ed.scrollWidth + 'px'; $('hl').style.height = ed.scrollHeight + 'px';
   const lines = ed.value.split('\n').length;
   $('lineNumbers').innerHTML = Array.from({ length: lines }, (_, i) => i + 1).join('<br>');
   const sc = $('codeScroll');
