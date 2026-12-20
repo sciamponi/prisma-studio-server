@@ -13,18 +13,18 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
 <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <style>
-  *{margin:0;padding:0;box-sizing:border-box;scrollbar-width:thin;scrollbar-color:var(--lime,#a3e635) #0b1220}
-  ::-webkit-scrollbar{width:10px;height:10px}
-  ::-webkit-scrollbar-track{background:#0b1220}
-  ::-webkit-scrollbar-thumb{background:#a3e635;border-radius:5px;border:2px solid #0b1220}
-  ::-webkit-scrollbar-thumb:hover{background:#bef264}
+  *{margin:0;padding:0;box-sizing:border-box;scrollbar-width:thin;scrollbar-color:#4d7c0f #0b1220}
+  ::-webkit-scrollbar{width:8px;height:8px}
+  ::-webkit-scrollbar-track{background:transparent}
+  ::-webkit-scrollbar-thumb{background:#4d7c0f;border-radius:4px}
+  ::-webkit-scrollbar-thumb:hover{background:#65a30d}
   :root{--bg:#0b0f17;--panel:#111827;--panel2:#0f172a;--line:#1f2b42;--text:#e8eef7;--muted:#a8b6c8;--lime:#a3e635;--blue:#2563eb;--cyan:#22d3ee;--green:#22c55e;--red:#ef4444;--yellow:#facc15}
   html,body{height:100%}
-  body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:600;letter-spacing:.01em;overflow:hidden}
-  button{font-family:inherit;font-weight:600;letter-spacing:.01em;cursor:pointer;border-radius:6px;border:1px solid var(--line);background:#16213a;color:var(--text);min-height:38px;padding:8px 14px;font-size:14px}
-  button:hover{filter:brightness(1.2)}
+  body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:500;overflow:hidden}
+  button{font-family:inherit;font-weight:500;cursor:pointer;border-radius:8px;border:1px solid var(--line);background:#16213a;color:var(--text);min-height:38px;padding:8px 14px;font-size:14px}
+  button:hover{filter:brightness(1.08)}
   button:disabled{opacity:.5;cursor:default}
-  input,select,textarea{font-family:inherit;font-weight:600;letter-spacing:.01em;background:#0b1220;color:var(--text);border:1px solid var(--line);border-radius:6px;padding:11px 12px;font-size:16px}
+  input,select,textarea{font-family:inherit;font-weight:500;background:#0b1220;color:var(--text);border:1px solid var(--line);border-radius:6px;padding:11px 12px;font-size:16px}
   .btn-blue{background:var(--blue);border-color:var(--blue);color:#fff}
   .btn-green{background:#14532d;border-color:#166534;color:#bbf7d0}
   .btn-cyan{background:#083344;border-color:#155e75;color:#a5f3fc}
@@ -35,14 +35,14 @@
   #authScreen{height:100%;display:flex;align-items:center;justify-content:center;padding:20px}
   .auth-card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:30px 26px;max-width:400px;width:100%}
   .auth-card h1{font-size:26px;margin-bottom:4px}
-  .auth-card .sub{color:var(--muted);font-size:13px;letter-spacing:.12em;margin-bottom:22px}
+  .auth-card .sub{color:var(--muted);font-size:12px;margin-bottom:22px}
   .auth-card form{display:grid;gap:12px}
   .auth-card .err{color:#fca5a5;font-size:14px;min-height:20px}
   .logo-txt b{color:#fff}.logo-txt span{color:var(--lime)}
   /* ---------- app: chat-first (v1.0.16) ---------- */
   #appScreen{height:100%;display:none;flex-direction:column}
-  #topBar{display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--panel2);border-bottom:1px solid var(--lime);position:relative;z-index:70}
-  .logo{font-size:17px;font-weight:800;white-space:nowrap}
+  #topBar{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--panel2);border-bottom:1px solid var(--line);position:relative;z-index:70}
+  .logo{font-size:15px;font-weight:700;white-space:nowrap}
   .proj-btn{display:flex;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;min-height:44px;max-width:46vw}
   .proj-btn #projName{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .pill{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12px;color:var(--muted);white-space:nowrap}
@@ -50,10 +50,12 @@
   .spacer{flex:1}
   #btnBell,#btnMainMenu{min-width:44px;min-height:44px;position:relative;font-size:17px}
   #btnPreviewTop{min-height:44px;border-radius:999px}
-  .menu-sheet{position:absolute;top:calc(100% + 6px);right:10px;width:min(320px,calc(100vw - 20px));max-height:78vh;overflow-y:auto;background:var(--panel);border:1px solid var(--lime);border-radius:12px;box-shadow:0 18px 40px rgba(0,0,0,.55);z-index:80;padding:10px}
+  .menu-sheet{position:absolute;top:calc(100% + 6px);right:10px;width:min(320px,calc(100vw - 20px));max-height:78vh;overflow-y:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.4);z-index:80;padding:10px}
   .menu-sheet .menu-status{display:flex;flex-wrap:wrap;gap:6px;padding:4px 4px 10px;border-bottom:1px solid var(--line);margin-bottom:8px}
   .menu-item{display:flex;align-items:center;gap:10px;width:100%;text-align:left;min-height:48px;padding:11px 10px;border:0;border-radius:8px;background:transparent;color:var(--text);font-size:15px}
-  .menu-item:hover,.menu-item:active{background:#1a2e05;border-left:3px solid var(--lime)}
+  .menu-item:hover,.menu-item:active{background:#16213a}
+  .menu-group{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:12px 6px 4px}
+  .menu-info{font-size:12px;color:var(--muted);line-height:1.6;padding:8px 6px 2px;border-top:1px solid var(--line);margin-top:8px}
   .menu-item .badge{margin-left:auto;background:var(--red);color:#fff;border-radius:999px;min-width:20px;height:20px;font-size:11px;line-height:20px;text-align:center;padding:0 5px}
   .seg{display:flex;gap:4px}
   .seg button{min-height:44px;padding:8px 10px;font-size:13px}
@@ -78,18 +80,18 @@
   .applied-card button{min-height:44px;width:100%}
   .welcome-chips{display:flex;flex-direction:column;gap:8px;align-self:flex-start;max-width:85%}
   .welcome-chips button{text-align:left;min-height:48px;border-radius:999px;padding:10px 16px;background:#16213a}
-  #queueBar{display:none;gap:6px;flex-wrap:wrap;padding:8px 12px;border-top:1px solid var(--lime);background:var(--panel2);font-size:12px}
+  #queueBar{display:none;gap:6px;flex-wrap:wrap;padding:8px 12px;border-top:1px solid var(--line);background:var(--panel2);font-size:12px}
   #queueBar.show{display:flex}
   .qchip{border:1px solid var(--line);border-radius:999px;padding:5px 10px;color:var(--muted);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .qchip.now{color:#d9f99d;border-color:var(--lime);background:#1a2e05}
   .qchip.next{color:#a5f3fc;border-color:#155e75;background:#083344}
   .chat-wrap{position:relative;background:var(--panel2)}
   #btnSug{min-width:48px;min-height:48px;font-size:20px;line-height:1;border-radius:50%}
-  .sug-menu{position:absolute;bottom:calc(100% + 6px);right:10px;width:min(320px,calc(100vw - 24px));max-height:60vh;overflow-y:auto;background:var(--panel);border:1px solid var(--lime);border-radius:12px;box-shadow:0 18px 40px rgba(0,0,0,.55);z-index:60;padding:8px}
-  .sug-menu h4{margin:8px 6px 4px;font-size:11px;letter-spacing:.08em;color:var(--lime)}
+  .sug-menu{position:absolute;bottom:calc(100% + 6px);right:10px;width:min(320px,calc(100vw - 24px));max-height:60vh;overflow-y:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.4);z-index:60;padding:8px}
+  .sug-menu h4{margin:10px 6px 4px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
   .sug-menu .sug-title{font-size:13px;color:var(--text);margin:2px 6px 4px}
   .sug-item{display:flex;align-items:center;gap:8px;width:100%;text-align:left;min-height:44px;padding:10px;border:0;border-radius:8px;background:transparent;color:var(--text);font-size:13px}
-  .sug-item:hover,.sug-item:active{background:#1a2e05;border-left:3px solid var(--lime)}
+  .sug-item:hover,.sug-item:active{background:#16213a}
   .sug-colors{display:flex;gap:8px;padding:6px 10px 10px}
   .sug-dot{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);padding:0}
   #sugHint{padding:0 12px 8px;font-size:12px;color:var(--muted)}
@@ -97,8 +99,9 @@
   #chatInput{flex:1;min-width:0;border-radius:999px;padding:13px 18px;min-height:48px}
   #btnSend{min-width:48px;min-height:48px;border-radius:50%;font-size:17px}
   /* preview */
-  #previewBar{display:flex;gap:6px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--lime);background:var(--panel2);flex-wrap:wrap}
-  #previewBar .url{flex:1 1 100%;order:5;background:#0b1220;border:1px solid var(--line);border-radius:6px;padding:8px 12px;font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #previewBar{display:flex;gap:6px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--panel2);flex-wrap:wrap;position:relative}
+  .bar-menu{position:absolute;top:calc(100% + 6px);right:10px;width:min(300px,calc(100vw - 20px));max-height:70vh;overflow-y:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.4);z-index:80;padding:8px}
+  .bar-menu .menu-url{font-size:11px;color:var(--muted);word-break:break-all;padding:8px 10px;line-height:1.5}
   #btnPublish{min-height:44px}
   #previewScroll{flex:1;overflow:auto;background:#060a13;min-height:0}
   #previewFrame{border:0;background:#fff;width:100%;height:100%;display:block;margin:0 auto}
@@ -108,11 +111,11 @@
   #visualPanel .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   #visualPanel label{font-size:12px;color:var(--muted);display:grid;gap:5px}
   /* editor */
-  #editorBar{display:flex;gap:6px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--lime);background:var(--panel2);flex-wrap:wrap}
+  #editorBar{display:flex;gap:6px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--panel2);flex-wrap:wrap;position:relative}
   #editorBar button{min-height:44px}
   #editorMain{flex:1;display:flex;min-height:0;position:relative}
   #panelFiles{width:240px;border-right:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;min-height:0}
-  .col-head{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--lime);border-left:3px solid var(--lime);font-size:14px}
+  .col-head{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line);font-size:14px}
   .col-head .spacer{flex:1}
   .col-body{flex:1;overflow:auto;padding:10px 12px;min-height:0}
   .file-item{display:flex;align-items:center;gap:8px;padding:9px 8px;border-radius:6px;cursor:pointer;font-size:14px;min-height:44px}
@@ -120,8 +123,8 @@
   .file-item.on{background:#1d2c4d;color:#fff}
   .folder{color:var(--muted);font-size:13px;padding:8px 8px 2px;font-weight:700}
   .tree-sub{margin-left:14px}
-  .side-sec{border-top:1px solid var(--lime);padding:10px 12px}
-  .side-sec h4{font-size:13px;color:var(--lime);margin-bottom:8px;border-left:3px solid var(--lime);padding-left:8px}
+  .side-sec{border-top:1px solid var(--line);padding:10px 12px}
+  .side-sec h4{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;font-weight:600}
   #panelCode{flex:1;display:flex;flex-direction:column;min-width:0;min-height:0}
   #tabs{display:flex;gap:4px;padding:6px 8px 0;overflow-x:auto;background:var(--panel2)}
   .tab{border:1px solid var(--line);border-bottom:0;border-radius:6px 6px 0 0;padding:8px 12px;font-size:13px;cursor:pointer;white-space:nowrap;background:#0b1220;color:var(--muted);min-height:44px;display:flex;align-items:center}
@@ -135,7 +138,7 @@
   #editor{position:relative;width:100%;min-height:100%;overflow:hidden;background:transparent;border:0;outline:none;resize:none;color:transparent;caret-color:#fff}
   #editor::selection{background:rgba(37,99,235,.45)}
   .tk-tag{color:#7dd3fc}.tk-attr{color:#fbbf24}.tk-str{color:#86efac}.tk-com{color:#93a7c4;font-style:italic}.tk-kw{color:#f472b6}.tk-num{color:#fca5a5}
-  #codeFoot{display:flex;gap:14px;padding:7px 12px;border-top:1px solid var(--lime);font-size:12px;color:var(--muted);background:var(--panel2);flex-wrap:wrap;align-items:center}
+  #codeFoot{display:flex;gap:14px;padding:7px 12px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);background:var(--panel2);flex-wrap:wrap;align-items:center}
   #unsaved{color:var(--yellow);display:none}
   .file-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
   /* modal / toast */
@@ -158,21 +161,30 @@
   /* tour guiado */
   #tourBack{position:fixed;inset:0;background:rgba(2,6,16,.78);display:none;z-index:120}
   #tourBack.open{display:block}
-  #tourSpot{position:fixed;border:3px solid var(--lime);border-radius:10px;box-shadow:0 0 0 9999px rgba(2,6,16,.55);pointer-events:none;z-index:121;transition:all .25s ease}
-  #tourCard{position:fixed;z-index:122;background:var(--panel);border:1px solid var(--lime);border-radius:10px;padding:16px;width:min(360px,calc(100vw - 24px));box-shadow:0 18px 44px rgba(0,0,0,.6)}
+  #tourSpot{position:fixed;border:2px solid var(--lime);border-radius:10px;box-shadow:0 0 0 9999px rgba(2,6,16,.55);pointer-events:none;z-index:121;transition:all .25s ease}
+  #tourCard{position:fixed;z-index:122;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;width:min(360px,calc(100vw - 24px));box-shadow:0 10px 28px rgba(0,0,0,.4)}
   #tourCard h3{font-size:16px;margin-bottom:8px;color:#fff}
   #tourCard p{font-size:14px;line-height:1.55;color:var(--text);font-weight:500}
-  #tourProg{font-size:12px;color:var(--lime);font-weight:700;margin-bottom:8px}
+  #tourProg{font-size:12px;color:var(--muted);font-weight:600;margin-bottom:8px}
   #tourBtns{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
   #tourBtns button{min-height:44px;flex:1}
   #tourSkipRow{margin-top:10px}
   /* desktop: chat + preview lado a lado */
   @media (min-width:1024px){
     #screens{display:grid;grid-template-columns:400px minmax(0,1fr)}
-    #scrChat{display:flex;border-right:1px solid var(--line)}
+    #scrChat{display:flex;border-right:1px solid var(--line);grid-column:1}
     #scrPreview,#scrEditor{grid-column:2}
+    body.split #screens{grid-template-columns:400px minmax(0,1fr) minmax(0,1fr)}
+    body.split #scrEditor{grid-column:2;border-right:1px solid var(--line)}
+    body.split #scrPreview{grid-column:3}
+    body.pv-full #screens{grid-template-columns:minmax(0,1fr)}
+    body.pv-full #scrPreview{grid-column:1}
+    body.pv-full #scrChat,body.pv-full #scrEditor{display:none!important}
     .back-chat{display:none}
     #btnPreviewTop{display:none}
+  }
+  @media (max-width:1023px){
+    body.pv-full #topBar{display:none}
   }
   /* mobile */
   @media (max-width:1023px){
@@ -238,19 +250,27 @@
         <span class="pill" id="userChip" style="display:none"></span>
         <span class="pill" id="deployPill">Deploy: não conectado</span>
       </div>
-      <button class="menu-item" id="mEditor">⌨ Arquivos e código</button>
-      <button class="menu-item" id="btnGithub">🐙 GitHub</button>
-      <button class="menu-item" id="btnSync">🔄 Sincronizar</button>
-      <button class="menu-item" id="btnConnect">✦ Conectar com a Muse</button>
+      <div class="menu-group">Projeto</div>
       <button class="menu-item" id="btnNew">＋ Novo projeto</button>
       <button class="menu-item" id="btnImport">🌐 Importar Site</button>
+      <button class="menu-item" id="mEditor">⌨ Arquivos e código</button>
       <button class="menu-item" id="mShare">👥 Compartilhar projeto</button>
       <button class="menu-item" id="mViewLink">🔗 Link de visualização</button>
+      <div class="menu-group">Publicar</div>
+      <button class="menu-item" id="mPublish">🚀 Publicar site</button>
+      <button class="menu-item" id="btnGithub">🐙 GitHub</button>
+      <button class="menu-item" id="btnSync">🔄 Sincronizar</button>
+      <button class="menu-item" id="mZip">⬇ Baixar ZIP</button>
+      <div class="menu-group">Ferramentas</div>
+      <button class="menu-item" id="btnConnect">✦ Conectar com a Muse</button>
       <button class="menu-item" id="btnConnOpen">🔌 Conexões</button>
       <button class="menu-item" id="btnLogs">📋 Logs</button>
+      <button class="menu-item" id="mTour">🎓 Ver tour de novo</button>
+      <div class="menu-group">Conta</div>
       <button class="menu-item" id="btnSettings">⚙ Configurações<span class="badge" id="masterBadge" style="display:none"></span></button>
       <button class="menu-item btn-install" id="btnInstall" type="button" style="display:none">📲 Instalar app no celular</button>
       <button class="menu-item" id="btnLogout">Sair</button>
+      <div class="menu-info"><span id="projInfo">—</span><br><span id="connSummary">—</span></div>
     </div>
   </header>
   <div id="viewAsBanner" style="display:none;background:#3b2f0b;border-bottom:1px solid var(--lime);color:#fde68a;padding:8px 14px;font-size:13px;align-items:center;gap:10px"><span id="viewAsTxt" style="flex:1"></span><button id="viewAsExit">Sair da visualização</button></div>
@@ -298,11 +318,16 @@
           <button data-mode="visual">Visual</button>
           <button data-mode="code" class="on-blue">Código</button>
         </div>
-        <button id="btnRefresh" title="Atualizar preview" aria-label="Atualizar preview">↻</button>
-        <button id="btnFull" title="Abrir em tela cheia" aria-label="Abrir em tela cheia">⛶</button>
+        <button id="btnOpenCode" title="Abrir o código" aria-label="Abrir o código">‹ Código</button>
+        <button id="btnExpand" title="Expandir o preview" aria-label="Expandir o preview">⛶ Expandir</button>
         <button class="btn-blue" id="btnPublish">🚀 Publicar</button>
-        <span class="url" id="previewUrl">preview</span>
+        <button id="btnPreviewMenu" aria-label="Mais opções do preview" aria-haspopup="menu">⋯</button>
         <span id="unsavedNote" style="display:none;color:var(--yellow);font-size:12px">Alterações não salvas — salve para ver no preview</span>
+        <div class="bar-menu" id="previewMenu" role="menu" style="display:none">
+          <button class="menu-item" id="btnRefresh">↻ Atualizar preview</button>
+          <button class="menu-item" id="btnFull">⛶ Abrir em nova aba</button>
+          <div class="menu-url" id="previewUrl">preview</div>
+        </div>
       </div>
       <div id="visualPanel">
         <p class="small" style="margin-bottom:10px">Toque numa seção para editar, arrastar ou fechar.</p>
@@ -321,20 +346,23 @@
       <div id="editorBar">
         <button class="back-chat" id="btnBackChatE">← Conversa</button>
         <button id="btnFilesToggle">📁 Arquivos</button>
-        <button id="btnUndoTop" title="Desfazer" aria-label="Desfazer">↩</button>
-        <button id="btnRedoTop" title="Refazer" aria-label="Refazer">↪</button>
-        <button id="btnZoomOut" aria-label="Diminuir fonte">−</button><span id="zoomLbl">100%</span><button id="btnZoomIn" aria-label="Aumentar fonte">＋</button>
+        <button id="btnCloseCode" title="Fechar o código e expandir o preview">✕ Fechar código</button>
         <span class="spacer"></span>
         <span id="unsaved">● Não salvo</span>
         <button class="btn-green" id="btnSave">✓ Salvar</button>
+        <button id="btnEditorMenu" aria-label="Mais opções do editor" aria-haspopup="menu">⋯</button>
+        <div class="bar-menu" id="editorMenu" role="menu" style="display:none">
+          <button class="menu-item" id="btnUndoTop">↩ Desfazer</button>
+          <button class="menu-item" id="btnRedoTop">↪ Refazer</button>
+          <div class="menu-item" style="cursor:default"><span style="flex:1">Fonte do código</span><button id="btnZoomOut" aria-label="Diminuir fonte">−</button><span id="zoomLbl">100%</span><button id="btnZoomIn" aria-label="Aumentar fonte">＋</button></div>
+        </div>
       </div>
       <div id="editorMain">
         <aside id="panelFiles">
           <div class="col-head"><b>Arquivos</b><span class="spacer"></span><button id="btnNewFile" title="Novo arquivo" aria-label="Novo arquivo">＋</button></div>
           <div style="padding:10px 12px 0"><input id="fileSearch" placeholder="Buscar arquivo…" style="width:100%" /></div>
           <div class="col-body" id="fileTree"></div>
-          <div class="side-sec"><h4>ESTRUTURA DO PROJETO</h4><div class="small" id="projInfo">—</div><button id="btnShare" style="margin-top:8px;display:none">👥 Compartilhar</button> <button id="btnViewLink" style="margin-top:8px">🔗 Link de visualização</button></div>
-          <div class="side-sec"><h4>CONEXÕES</h4><div class="small" id="connSummary">—</div></div>
+
         </aside>
         <div id="panelCode">
           <div id="tabs"></div>
@@ -342,7 +370,7 @@
             <div id="lineNumbers">1</div>
             <div id="codeScroll"><pre id="hl" aria-hidden="true"></pre><textarea id="editor" spellcheck="false" aria-label="Editor de código"></textarea></div>
           </div>
-          <div id="codeFoot"><span id="footFile">—</span><span id="footPos">Ln 1, Col 1</span><span>UTF-8</span><span id="footLang">HTML</span><span>Logs <span id="cntLogs">0</span></span><span>Erros <span id="cntErr">0</span></span><span style="display:none">Console <span id="cntConsole">0</span></span><button id="btnUndo">Desfazer</button><button id="btnRedo">Refazer</button></div>
+          <div id="codeFoot"><span id="footFile">—</span><span id="footPos">Ln 1, Col 1</span><span id="footLang" style="display:none">HTML</span><span style="display:none">Logs <span id="cntLogs">0</span></span><span style="display:none">Erros <span id="cntErr">0</span></span><span style="display:none">Console <span id="cntConsole">0</span></span><button id="btnUndo" style="display:none">Desfazer</button><button id="btnRedo" style="display:none">Refazer</button></div>
         </div>
       </div>
     </section>
@@ -373,7 +401,8 @@ const state = {
   dirty: false, device: 'desktop', mode: 'code', zoom: 13, currentPreviewPath: 'index.html',
   undo: {}, redo: {}, messages: [], pedidos: [], conexao: null, connections: [],
   settings: null, lastMsgId: '', logs: [], errCount: 0, consoleCount: 0, pollTimer: null,
-  user: null, viewAs: null, notifSeen: {}, melhorias: [], melhoriasPrev: {}, screen: 'chat', showAppliedCard: false
+  user: null, viewAs: null, notifSeen: {}, melhorias: [], melhoriasPrev: {}, screen: 'chat', showAppliedCard: false,
+  layout: { codigoAberto: true, previewExpandido: false }, editorFrom: 'chat'
 };
 function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 function toast(msg, err){
@@ -503,7 +532,8 @@ async function startApp(){
     if (qp.get('git') === 'ok') { toast('GitHub conectado ✓'); openSync(); }
     else if (qp.get('git') === 'erro') { toast(qp.get('motivo') || 'A conexão com o GitHub não deu certo.', true); openSync(); }
     if (qp.get('git')) history.replaceState(null, '', location.pathname);
-    showScreen('chat');
+    if (state.user && state.user.layoutPrefs) state.layout = { codigoAberto: state.user.layoutPrefs.codigoAberto !== false, previewExpandido: !!state.user.layoutPrefs.previewExpandido };
+    showScreen(state.layout.previewExpandido ? 'preview' : 'chat');
     if (state.projects.length) await loadProject(state.projects[0].id);
     refreshMasterBadge();
     refreshBell();
@@ -539,7 +569,6 @@ function renderProjInfo(){
   $('projInfo').innerHTML = esc(p.name) + '<br>Versão do projeto: v' + p.version + '<br>' + Object.keys(state.files).length + ' arquivos' +
     (p.dono ? '<br>Dono: ' + esc(p.dono.nome) : '') + (shares ? '<br>Compartilhado com ' + shares + ' pessoa(s)' : '');
   const podeCompartilhar = state.user && (state.user.papel === 'master' || p.ownerId === state.user.id);
-  $('btnShare').style.display = podeCompartilhar ? 'inline-block' : 'none';
 }
 function renderGithubBtn(){
   const g = state.git || {};
@@ -789,7 +818,7 @@ $('deviceSeg').addEventListener('click', e => {
 });
 $('modeSeg').addEventListener('click', e => {
   const b = e.target.closest('[data-mode]'); if (!b) return;
-  if (b.dataset.mode === 'code') { state.mode = 'code'; document.body.classList.remove('visual'); showScreen('editor'); return; }
+  if (b.dataset.mode === 'code') { state.mode = 'code'; document.body.classList.remove('visual'); openCode('preview'); return; }
   state.mode = 'visual';
   document.body.classList.add('visual');
   document.querySelectorAll('#modeSeg button').forEach(x => x.classList.toggle('on-blue', x === b));
@@ -1518,8 +1547,6 @@ async function openPublish(){
   $('pubCopyCli').addEventListener('click', () => copyText(cliCommands()));
 }
 $('btnPublish').addEventListener('click', openPublish);
-$('btnShare').addEventListener('click', openShare);
-$('btnViewLink').addEventListener('click', openViewLink);
 $('btnBell').addEventListener('click', openNotifications);
 $('viewAsExit').addEventListener('click', exitViewAs);
 $('btnSync').addEventListener('click', openSync);
@@ -1725,9 +1752,9 @@ const TOUR_STEPS = [
   { sel: '#chatForm', screen: 'chat', titulo: '💬 Converse pra criar', texto: 'Escreve o que você quer (ex.: "crie um site para uma borracharia") e a Muse constrói, um pedido por vez. O botão ⋯ ao lado do enviar guarda sugestões rápidas.' },
   { sel: '#btnPreviewTop', screen: 'chat', titulo: '👁️ Preview', texto: 'Toca em Preview para ver o site funcionando de verdade, em tela cheia. Quando um pedido é aplicado, aparece um cartão no chat pra você ver na hora.' },
   { sel: '#btnPublish', screen: 'preview', titulo: '🚀 Publicar se gostar', texto: 'Gostou do site? O Publicar coloca ele no ar pelo seu Automatiza Deploy (tem até o teste grátis), pelo GitHub ou baixando o ZIP.' },
-  { sel: '#modeSeg', screen: 'preview', titulo: '✏️ Visual e Código', texto: 'No modo Visual você toca numa seção do site para editar, arrastar ou fechar. Em Código abre o editor com os arquivos do projeto.' },
+  { sel: '#modeSeg', screen: 'preview', titulo: '✏️ Visual e Código', texto: 'No modo Visual você toca numa seção do site para editar, arrastar ou fechar. Em Código abre o editor ao lado do preview — e o ✕ Fechar código expande o preview. O ⛶ Expandir coloca o site em tela cheia.' },
   { sel: '#btnProject', screen: 'chat', titulo: '📁 Seus projetos', texto: 'Toca no nome do projeto para trocar de site, criar um novo ou importar um site que já existe.' },
-  { sel: '#btnMainMenu', screen: 'chat', titulo: '⋯ Menu', texto: 'No menu ⋯ ficam GitHub, sincronizar, compartilhar, conexões, logs e as ⚙ Configurações — onde moram a conexão com a Muse, o chat 💡 Melhorias, a 👑 Área Master, suas chaves e a atualização.' },
+  { sel: '#btnMainMenu', screen: 'chat', titulo: '⋯ Menu', texto: 'No menu ⋯ tudo fica organizado: Projeto, Publicar, Ferramentas e Conta — incluindo as ⚙ Configurações, onde moram a conexão com a Muse, o chat 💡 Melhorias, a 👑 Área Master, suas chaves e a atualização.' },
   { sel: '#btnBell', screen: 'chat', titulo: '🔔 Notificações', texto: 'O sininho avisa quando um pedido fica pronto, quando um site é publicado e quando sai atualização. Pronto — agora é só pedir seu primeiro site no chat!' }
 ];
 let tourIdx = -1;
@@ -1783,19 +1810,44 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('tourBac
 window.addEventListener('resize', () => { if (tourIdx >= 0) positionTour(TOUR_STEPS[tourIdx]); });
 
 // ---------- telas (chat-first) ----------
+function saveLayout(){
+  if (state.user) state.user.layoutPrefs = { codigoAberto: state.layout.codigoAberto, previewExpandido: state.layout.previewExpandido };
+  api('POST', 'api/me/layout', { codigoAberto: state.layout.codigoAberto, previewExpandido: state.layout.previewExpandido }).catch(() => {});
+}
 function showScreen(name){
   state.screen = name;
   const desktop = window.innerWidth >= 1024;
-  $('scrChat').classList.toggle('on', desktop || name === 'chat');
-  $('scrPreview').classList.toggle('on', name === 'preview' || (desktop && name === 'chat'));
-  $('scrEditor').classList.toggle('on', name === 'editor');
-  if (name === 'preview') updatePreview();
-  if (name === 'editor') syncEditorView();
+  const full = state.layout.previewExpandido;
+  const split = desktop && name === 'editor' && state.layout.codigoAberto && !full;
+  document.body.classList.toggle('pv-full', full);
+  document.body.classList.toggle('split', split);
+  document.body.classList.toggle('code-closed', !state.layout.codigoAberto);
+  $('scrChat').classList.toggle('on', full ? false : (desktop || name === 'chat'));
+  $('scrPreview').classList.toggle('on', full || name === 'preview' || (desktop && (name === 'chat' || name === 'editor')));
+  $('scrEditor').classList.toggle('on', !full && name === 'editor' && state.layout.codigoAberto);
+  const be = $('btnExpand'); if (be) be.textContent = full ? '✕ Sair da tela cheia' : '⛶ Expandir';
+  const oc = $('btnOpenCode'); if (oc) oc.style.display = (name === 'editor' && state.layout.codigoAberto && desktop) ? 'none' : '';
+  const bk = $('btnBackChatE'); if (bk) bk.textContent = state.editorFrom === 'preview' ? '← Preview' : '← Conversa';
+  if (name === 'preview' || full || split) updatePreview();
+  if (name === 'editor' && state.layout.codigoAberto) syncEditorView();
+}
+function openCode(from){
+  state.editorFrom = from || state.screen || 'chat';
+  state.layout.codigoAberto = true; state.layout.previewExpandido = false; saveLayout();
+  showScreen('editor');
+}
+function closeCode(){
+  state.layout.codigoAberto = false; saveLayout();
+  showScreen('preview');
+}
+function toggleExpand(){
+  state.layout.previewExpandido = !state.layout.previewExpandido; saveLayout();
+  showScreen(state.layout.previewExpandido ? 'preview' : (state.editorFrom === 'editor' ? 'editor' : 'preview'));
 }
 function switchTab(id){
   if (id === 'panelPreview') return showScreen('preview');
-  if (id === 'panelCode') return showScreen('editor');
-  if (id === 'panelFiles') { showScreen('editor'); $('panelFiles').classList.add('open'); return; }
+  if (id === 'panelCode') return openCode(state.screen);
+  if (id === 'panelFiles') { openCode(state.screen); $('panelFiles').classList.add('open'); return; }
   return showScreen('chat');
 }
 function fecharMainMenu(){ $('mainMenu').style.display = 'none'; }
@@ -1808,12 +1860,31 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') fecharMainMenu(); });
 $('mainMenu').addEventListener('click', e => { if (e.target.closest('button')) fecharMainMenu(); });
-$('mEditor').addEventListener('click', () => showScreen('editor'));
+$('mEditor').addEventListener('click', () => openCode('chat'));
+$('mPublish').addEventListener('click', () => { showScreen('preview'); openPublish(); });
+$('mZip').addEventListener('click', () => { if (state.project) window.location.href = 'api/github/zip?projectId=' + state.project.id; });
+$('mTour').addEventListener('click', () => startTour());
+$('btnCloseCode').addEventListener('click', closeCode);
+$('btnOpenCode').addEventListener('click', () => openCode('preview'));
+$('btnExpand').addEventListener('click', toggleExpand);
+function toggleBarMenu(id, btnId){
+  const m = $(id); const open = m.style.display === 'none';
+  ['previewMenu', 'editorMenu'].forEach(x => { $(x).style.display = 'none'; });
+  m.style.display = open ? 'block' : 'none';
+}
+$('btnPreviewMenu').addEventListener('click', e => { e.stopPropagation(); toggleBarMenu('previewMenu'); });
+$('btnEditorMenu').addEventListener('click', e => { e.stopPropagation(); toggleBarMenu('editorMenu'); });
+document.addEventListener('click', e => {
+  if (!e.target.closest('.bar-menu') && !e.target.closest('#btnPreviewMenu') && !e.target.closest('#btnEditorMenu')) { $('previewMenu').style.display = 'none'; $('editorMenu').style.display = 'none'; }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { $('previewMenu').style.display = 'none'; $('editorMenu').style.display = 'none'; if (state.layout.previewExpandido) toggleExpand(); }
+});
 $('mShare').addEventListener('click', openShare);
 $('mViewLink').addEventListener('click', openViewLink);
 $('btnPreviewTop').addEventListener('click', () => showScreen('preview'));
 $('btnBackChatP').addEventListener('click', () => showScreen('chat'));
-$('btnBackChatE').addEventListener('click', () => showScreen('chat'));
+$('btnBackChatE').addEventListener('click', () => showScreen(state.editorFrom === 'preview' ? 'preview' : 'chat'));
 $('btnFilesToggle').addEventListener('click', () => $('panelFiles').classList.toggle('open'));
 $('btnProject').addEventListener('click', () => {
   openModal(modalHead('📁 Seus projetos') +

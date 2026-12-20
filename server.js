@@ -1,4 +1,4 @@
-// PrismaStudio Server v1.0.16 — Node puro, zero dependências.
+// PrismaStudio Server v1.0.17 — Node puro, zero dependências.
 // Editor de páginas com IA: projetos, preview ao vivo e pedidos para a Muse.
 'use strict';
 const http = require('node:http');
@@ -60,7 +60,7 @@ if (require.main === module && process.env.PRISMA_WORKER !== '1' && process.env.
   return;
 }
 
-const VERSION = '1.0.16';
+const VERSION = '1.0.17';
 const APP_COLOR = '#a3e635'; // cor do app (lime do painel): as barras usam esta cor
 const ROOT = __dirname;
 const DATA_DIR = path.join(ROOT, 'data');
@@ -225,7 +225,7 @@ function sessionSid(token) { return crypto.createHash('sha256').update(String(to
 // ---------- usuários, papéis e Área Master ----------
 function publicUser(u) {
   if (!u) return null;
-  return { id: u.id, login: u.login, nome: u.nome, papel: u.papel, bloqueado: !!u.bloqueado, tempSenha: !!u.tempSenha, ultimoAcesso: u.ultimoAcesso || '', criadoEm: u.criadoEm || '', chaves: userKeys(u), uso: usageNow(u), temGithubProprio: !!u.githubToken, temDeployProprio: !!u.deployToken, sugHintSeen: !!u.sugHintSeen, tourVisto: !!u.tourVisto };
+  return { id: u.id, login: u.login, nome: u.nome, papel: u.papel, bloqueado: !!u.bloqueado, tempSenha: !!u.tempSenha, ultimoAcesso: u.ultimoAcesso || '', criadoEm: u.criadoEm || '', chaves: userKeys(u), uso: usageNow(u), temGithubProprio: !!u.githubToken, temDeployProprio: !!u.deployToken, sugHintSeen: !!u.sugHintSeen, tourVisto: !!u.tourVisto, layoutPrefs: { codigoAberto: !(u.layoutPrefs && u.layoutPrefs.codigoAberto === false), previewExpandido: !!(u.layoutPrefs && u.layoutPrefs.previewExpandido) } };
 }
 function userKeys(u) {
   const c = (u && u.chaves) || {};
@@ -1677,6 +1677,12 @@ const server = http.createServer(async (req, res) => {
       const body = await readBody(req);
       user.sugHintSeen = !!body.seen; saveDb();
       return sendJson(res, 200, { ok: true });
+    }
+    if (method === 'POST' && route === '/api/me/layout') {
+      const body = await readBody(req);
+      user.layoutPrefs = { codigoAberto: body.codigoAberto !== false, previewExpandido: !!body.previewExpandido };
+      saveDb();
+      return sendJson(res, 200, { ok: true, layoutPrefs: user.layoutPrefs });
     }
     if (method === 'POST' && route === '/api/me/tour') {
       if (!requireAuth()) return;
