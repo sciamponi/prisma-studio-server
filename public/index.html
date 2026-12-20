@@ -5,7 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>PrismaStudio — Editor com IA</title>
 <style>
-  *{margin:0;padding:0;box-sizing:border-box}
+  *{margin:0;padding:0;box-sizing:border-box;scrollbar-width:thin;scrollbar-color:var(--lime,#a3e635) #0b1220}
+  ::-webkit-scrollbar{width:10px;height:10px}
+  ::-webkit-scrollbar-track{background:#0b1220}
+  ::-webkit-scrollbar-thumb{background:#a3e635;border-radius:5px;border:2px solid #0b1220}
+  ::-webkit-scrollbar-thumb:hover{background:#bef264}
   :root{--bg:#0b0f17;--panel:#111827;--panel2:#0f172a;--line:#1f2b42;--text:#e8eef7;--muted:#a8b6c8;--lime:#a3e635;--blue:#2563eb;--cyan:#22d3ee;--green:#22c55e;--red:#ef4444;--yellow:#facc15}
   html,body{height:100%}
   body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:600;letter-spacing:.01em;overflow:hidden}
@@ -29,7 +33,7 @@
   .logo-txt b{color:#fff}.logo-txt span{color:var(--lime)}
   /* ---------- app ---------- */
   #appScreen{height:100%;display:none;flex-direction:column}
-  header{display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--panel2);border-bottom:1px solid var(--line);flex-wrap:wrap}
+  header{display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--panel2);border-bottom:1px solid var(--lime);flex-wrap:wrap}
   .logo{font-size:20px;font-weight:800;white-space:nowrap}
   .logo small{display:block;font-size:9px;letter-spacing:.18em;color:var(--muted);font-weight:700}
   .proj-sel{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:6px 10px;min-width:0}
@@ -47,7 +51,7 @@
   body.visual #panelCode{display:none}
   .col{border-right:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;min-height:0;min-width:0}
   .col:last-child{border-right:0}
-  .col-head{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line);font-size:14px}
+  .col-head{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--lime);border-left:3px solid var(--lime);font-size:14px}
   .col-head .spacer{flex:1}
   .col-body{flex:1;overflow:auto;padding:10px 12px;min-height:0}
   /* arquivos */
@@ -56,12 +60,12 @@
   .file-item.on{background:#1d2c4d;color:#fff}
   .folder{color:var(--muted);font-size:13px;padding:8px 8px 2px;font-weight:700}
   .tree-sub{margin-left:14px}
-  .side-sec{border-top:1px solid var(--line);padding:10px 12px}
-  .side-sec h4{font-size:13px;color:var(--muted);margin-bottom:8px}
+  .side-sec{border-top:1px solid var(--lime);padding:10px 12px}
+  .side-sec h4{font-size:13px;color:var(--lime);margin-bottom:8px;border-left:3px solid var(--lime);padding-left:8px}
   /* código */
   #tabs{display:flex;gap:4px;padding:6px 8px 0;overflow-x:auto;background:var(--panel2)}
   .tab{border:1px solid var(--line);border-bottom:0;border-radius:6px 6px 0 0;padding:8px 12px;font-size:13px;cursor:pointer;white-space:nowrap;background:#0b1220;color:var(--muted);min-height:38px}
-  .tab.on{background:var(--panel);color:#fff}
+  .tab.on{background:var(--panel);color:#fff;box-shadow:inset 0 2px 0 var(--lime)}
   .tab .dot{color:var(--yellow)}
   #editorWrap{flex:1;display:flex;min-height:0;background:#0a0f1c;position:relative}
   #lineNumbers{padding:12px 8px;text-align:right;color:#5b6b82;font:13px/1.55 ui-monospace,Menlo,Consolas,monospace;overflow:hidden;user-select:none;min-width:44px;border-right:1px solid var(--line)}
@@ -71,9 +75,9 @@
   #editor{position:relative;width:100%;min-height:100%;background:transparent;border:0;outline:none;resize:none;color:transparent;caret-color:#fff}
   #editor::selection{background:rgba(37,99,235,.45)}
   .tk-tag{color:#7dd3fc}.tk-attr{color:#fbbf24}.tk-str{color:#86efac}.tk-com{color:#64748b;font-style:italic}.tk-kw{color:#f472b6}.tk-num{color:#fca5a5}
-  #codeFoot{display:flex;gap:16px;padding:7px 12px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);background:var(--panel2)}
+  #codeFoot{display:flex;gap:16px;padding:7px 12px;border-top:1px solid var(--lime);font-size:12px;color:var(--muted);background:var(--panel2)}
   /* preview */
-  #previewBar{display:flex;gap:8px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--panel2)}
+  #previewBar{display:flex;gap:8px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--lime);background:var(--panel2)}
   #previewBar .url{flex:1;background:#0b1220;border:1px solid var(--line);border-radius:6px;padding:9px 12px;font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   #previewScroll{flex:1;overflow:auto;background:#060a13;display:flex;justify-content:center;min-height:0}
   #previewFrame{border:0;background:#fff;width:100%;height:100%;flex:none}
@@ -83,9 +87,9 @@
   #visualPanel .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   #visualPanel label{font-size:12px;color:var(--muted);display:grid;gap:5px}
   /* IA */
-  #queueBar{display:flex;gap:6px;flex-wrap:wrap;padding:9px 12px;border-bottom:1px solid var(--line);background:var(--panel2);font-size:12px}
+  #queueBar{display:flex;gap:6px;flex-wrap:wrap;padding:9px 12px;border-bottom:1px solid var(--lime);background:var(--panel2);font-size:12px}
   .qchip{border:1px solid var(--line);border-radius:999px;padding:5px 10px;color:var(--muted);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .qchip.now{color:#fde68a;border-color:#92400e;background:#451a03}
+  .qchip.now{color:#d9f99d;border-color:var(--lime);background:#1a2e05}
   .qchip.next{color:#a5f3fc;border-color:#155e75;background:#083344}
   .ai-cards{display:grid;gap:8px;margin-bottom:12px}
   .ai-card{display:flex;gap:10px;align-items:center;text-align:left;width:100%;padding:12px}
@@ -96,12 +100,20 @@
   .msg.ai{align-self:flex-start;background:#16213a;border:1px solid var(--line)}
   .msg pre{background:#060a13;border:1px solid var(--line);border-radius:6px;padding:10px;overflow:auto;font-size:12px;margin-top:8px;max-height:220px}
   .msg .copy{margin-top:8px;min-height:36px;font-size:12px}
-  .chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
-  .chip{font-size:12px;padding:8px 10px;min-height:36px}
-  #chatForm{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}
+  .chat-wrap{position:relative}
+  #btnSug{min-width:44px;min-height:44px;font-size:20px;line-height:1}
+  .sug-menu{position:absolute;bottom:calc(100% + 6px);right:10px;width:min(320px,calc(100vw - 24px));max-height:60vh;overflow-y:auto;background:var(--panel);border:1px solid var(--lime);border-radius:12px;box-shadow:0 18px 40px rgba(0,0,0,.55);z-index:60;padding:8px}
+  .sug-menu h4{margin:8px 6px 4px;font-size:11px;letter-spacing:.08em;color:var(--lime)}
+  .sug-menu .sug-title{font-size:13px;color:var(--text);margin:2px 6px 4px}
+  .sug-item{display:flex;align-items:center;gap:8px;width:100%;text-align:left;min-height:44px;padding:10px;border:0;border-radius:8px;background:transparent;color:var(--text);font-size:13px}
+  .sug-item:hover,.sug-item:active{background:#1a2e05;border-left:3px solid var(--lime)}
+  .sug-colors{display:flex;gap:8px;padding:6px 10px 10px}
+  .sug-dot{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);padding:0}
+  #sugHint{padding:0 12px 8px;font-size:12px;color:var(--muted)}
+  #chatForm{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--lime)}
   #chatForm input{flex:1;min-width:0}
   /* rodapé */
-  footer{display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--panel2);border-top:1px solid var(--line);flex-wrap:wrap;font-size:13px}
+  footer{display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--panel2);border-top:1px solid var(--lime);flex-wrap:wrap;font-size:13px}
   footer .cnt{color:var(--muted)}
   #unsaved{color:var(--yellow);display:none}
   /* modal / toast */
@@ -120,6 +132,7 @@
   .conn-item .grow{flex:1;min-width:140px}
   #toast{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);background:#052e16;color:#bbf7d0;border:1px solid #166534;border-radius:6px;padding:12px 18px;font-size:14px;display:none;z-index:90;max-width:92vw;text-align:center}
   #toast.err{background:#450a0a;color:#fecaca;border-color:#7f1d1d}
+  body.readonly #btnNew,body.readonly #btnNewFile,body.readonly #btnSave,body.readonly #btnPublish,body.readonly #chatForm,body.readonly #btnImport,body.readonly #visualPanel,body.readonly #btnUndo,body.readonly #btnRedo,body.readonly #btnUndoTop,body.readonly #btnRedoTop{display:none!important}
   /* mobile */
   #tabbar{display:none}
   @media (max-width:900px){
@@ -130,7 +143,7 @@
     header{gap:8px;padding:8px 10px}
     .logo small{display:none}
     .proj-sel select{max-width:130px}
-    #tabbar{display:flex;background:var(--panel2);border-top:1px solid var(--line)}
+    #tabbar{display:flex;background:var(--panel2);border-top:1px solid var(--lime)}
     #tabbar button{flex:1;border:0;border-radius:0;background:transparent;min-height:56px;font-size:13px;color:var(--muted)}
     #tabbar button.on{color:var(--lime);background:#16213a}
     footer{padding:6px 10px;gap:6px}
@@ -147,10 +160,29 @@
     <div class="sub">BUILD WITHOUT LIMITS</div>
     <p class="small" id="authHint" style="margin-bottom:14px">Carregando…</p>
     <form id="authForm">
-      <input type="password" id="authPass" placeholder="Senha do painel" autocomplete="current-password" />
+      <input id="authNome" placeholder="Seu nome" autocomplete="name" style="display:none" />
+      <input id="authLogin" placeholder="Login" autocomplete="username" />
+      <input type="password" id="authPass" placeholder="Senha" autocomplete="current-password" />
       <input type="password" id="authPass2" placeholder="Repete a senha" autocomplete="new-password" style="display:none" />
       <div class="err" id="authErr"></div>
       <button class="btn-blue" type="submit" id="authBtn">Entrar</button>
+      <p class="small" id="authMigrated" style="display:none">Seu login é <b>master</b> — você pode trocar na Área Master.</p>
+      <button type="button" id="authRequestLink" style="background:transparent;border:0;color:var(--cyan);min-height:44px">Solicitar acesso</button>
+    </form>
+    <form id="requestForm" style="display:none">
+      <input id="reqNome" placeholder="Seu nome" autocomplete="name" />
+      <input id="reqContato" placeholder="WhatsApp ou e-mail" autocomplete="email" />
+      <textarea id="reqMsg" rows="3" placeholder="Mensagem para a administradora (opcional)"></textarea>
+      <div class="err" id="reqErr"></div>
+      <button class="btn-blue" type="submit">Enviar solicitação</button>
+      <button type="button" id="reqBack" style="background:transparent;border:0;color:var(--cyan);min-height:44px">Voltar para entrar</button>
+    </form>
+    <form id="changeForm" style="display:none">
+      <p class="small">Primeiro acesso: cria sua senha para continuar (mínimo 6 caracteres, pode ser só números).</p>
+      <input type="password" id="changePass" placeholder="Nova senha" autocomplete="new-password" />
+      <input type="password" id="changePass2" placeholder="Repete a nova senha" autocomplete="new-password" />
+      <div class="err" id="changeErr"></div>
+      <button class="btn-blue" type="submit">Criar minha senha</button>
     </form>
   </div>
 </div>
@@ -163,9 +195,12 @@
     <button class="btn-cyan" id="btnImport">🌐 Importar Site</button>
     <span class="spacer"></span>
     <span class="pill" id="connPill">○ Aguardando conexão</span>
-    <button id="btnSettings" aria-label="Configurações">⚙</button>
+    <span class="pill" id="userChip" style="display:none"></span>
+    <button id="btnBell" aria-label="Notificações" style="position:relative">🔔<span id="bellBadge" style="display:none;position:absolute;top:-6px;right:-6px;background:var(--red);color:#fff;border-radius:999px;min-width:20px;height:20px;font-size:11px;line-height:20px;text-align:center;padding:0 5px"></span></button>
+    <button id="btnSettings" aria-label="Configurações" style="position:relative">⚙<span id="masterBadge" style="display:none;position:absolute;top:-6px;right:-6px;background:var(--red);color:#fff;border-radius:999px;min-width:20px;height:20px;font-size:11px;line-height:20px;text-align:center;padding:0 5px"></span></button>
     <button id="btnLogout">Sair</button>
   </header>
+  <div id="viewAsBanner" style="display:none;background:#3b2f0b;border-bottom:1px solid var(--lime);color:#fde68a;padding:8px 14px;font-size:13px;align-items:center;gap:10px"><span id="viewAsTxt" style="flex:1"></span><button id="viewAsExit">Sair da visualização</button></div>
 
   <div id="toolbar">
     <div class="seg" id="deviceSeg">
@@ -178,6 +213,8 @@
       <button data-mode="code" class="on-blue">Código</button>
     </div>
     <span class="spacer"></span>
+    <span class="pill" id="deployPill">Deploy: não conectado</span>
+    <button class="btn-blue" id="btnPublish">🚀 Publicar</button>
     <button id="btnGithub" title="GitHub">🐙 GitHub</button>
     <button id="btnSync" title="Sincronizar">🔄 Sincronizar</button>
     <button id="btnUndoTop" title="Desfazer">↩</button>
@@ -189,7 +226,7 @@
       <div class="col-head"><b>Arquivos</b><span class="spacer"></span><button id="btnNewFile" title="Novo arquivo">＋</button></div>
       <div style="padding:10px 12px 0"><input id="fileSearch" placeholder="Buscar arquivo…" style="width:100%" /></div>
       <div class="col-body" id="fileTree"></div>
-      <div class="side-sec"><h4>ESTRUTURA DO PROJETO</h4><div class="small" id="projInfo">—</div></div>
+      <div class="side-sec"><h4>ESTRUTURA DO PROJETO</h4><div class="small" id="projInfo">—</div><button id="btnShare" style="margin-top:8px;display:none">👥 Compartilhar</button> <button id="btnViewLink" style="margin-top:8px">🔗 Link de visualização</button></div>
       <div class="side-sec"><h4>CONEXÕES</h4><div class="small" id="connSummary">—</div><button id="btnConnOpen" style="margin-top:8px">Gerenciar conexões</button></div>
     </aside>
 
@@ -205,10 +242,12 @@
     <section class="col" id="panelPreview">
       <div id="previewBar">
         <span class="url" id="previewUrl">preview</span>
+        <span id="unsavedNote" style="display:none;color:var(--yellow);font-size:12px;white-space:nowrap">Alterações não salvas — salve para ver no preview</span>
         <button id="btnRefresh" title="Atualizar preview">↻</button>
         <button id="btnFull" title="Abrir em tela cheia">⛶</button>
       </div>
       <div id="visualPanel">
+        <p class="small" style="margin-bottom:10px">Toque numa seção para editar, arrastar ou fechar.</p>
         <div class="grid">
           <label>Título principal<input id="vTitle" /></label>
           <label>Subtítulo<input id="vSub" /></label>
@@ -225,22 +264,39 @@
       <div id="queueBar"><span class="qchip">Fila vazia</span></div>
       <div class="col-body">
         <p style="font-size:16px;margin-bottom:4px">Olá! Como posso ajudar?</p>
-        <p class="small" style="margin-bottom:12px">Posso criar, editar, explicar, corrigir e implementar funcionalidades no seu projeto. Pedidos simples aplicam na hora; os demais entram na fila para a Muse.</p>
+        <p class="small" style="margin-bottom:12px">Posso criar, editar, explicar, corrigir e implementar funcionalidades no seu projeto. Pedidos simples aplicam na hora; os demais entram na fila para a Muse. As barras do site usam a cor do app.</p>
         <div class="ai-cards">
           <button class="ai-card" id="cardPlan">📋<span><b>Planejar</b><small>Analisa e cria um plano</small></span></button>
           <button class="ai-card" id="cardBuild">🔨<span><b>Buildar</b><small>Aplica as alterações</small></span></button>
           <button class="ai-card" id="cardSync">🔄<span><b>Sincronizar</b><small>Sincroniza com GitHub/Vercel</small></span></button>
         </div>
         <div id="chatMsgs"></div>
-        <div class="chips" id="chips">
-          <button class="chip">Crie uma seção de depoimentos</button>
-          <button class="chip">Adicione planos e preços</button>
-          <button class="chip">Botão de WhatsApp</button>
-          <button class="chip">Crie uma galeria</button>
-          <button class="chip">Muda a cor para verde</button>
-        </div>
+        <div id="sugHint" style="display:none">Toque em ⋯ para ver sugestões</div>
       </div>
-      <form id="chatForm"><input id="chatInput" placeholder="Digite um comando ou sua dúvida…" autocomplete="off" /><button class="btn-blue" type="submit" aria-label="Enviar">➤</button></form>
+      <div class="chat-wrap">
+      <form id="chatForm"><input id="chatInput" placeholder="Digite um comando ou sua dúvida…" autocomplete="off" /><button type="button" id="btnSug" aria-label="Sugestões" aria-haspopup="menu">⋯</button><button class="btn-blue" type="submit" aria-label="Enviar">➤</button></form>
+      <div class="sug-menu" id="sugMenu" role="menu" style="display:none">
+        <div class="sug-title"><b>Sugestões rápidas</b></div>
+        <h4>SEÇÕES</h4>
+        <button class="sug-item" data-send="Crie uma seção de depoimentos">Crie uma seção de depoimentos</button>
+        <button class="sug-item" data-send="Adicione planos e preços">Adicione planos e preços</button>
+        <button class="sug-item" data-send="Adicione uma galeria">Adicione uma galeria</button>
+        <button class="sug-item" data-send="Adicione um formulário de contato">Adicione um formulário de contato</button>
+        <button class="sug-item" data-send="Adicione serviços">Adicione serviços</button>
+        <button class="sug-item" data-send="Crie um FAQ">Crie um FAQ</button>
+        <button class="sug-item" data-send="Adicione uma seção sobre">Adicione uma seção sobre</button>
+        <h4>AÇÕES RÁPIDAS</h4>
+        <button class="sug-item" data-send="Botão de WhatsApp">Botão de WhatsApp</button>
+        <button class="sug-item" data-send="Mude a cor para verde">Mude a cor para verde</button>
+        <div class="sug-colors">
+          <button class="sug-dot" data-cor="verde" aria-label="Cor verde" style="background:#16a34a"></button>
+          <button class="sug-dot" data-cor="azul" aria-label="Cor azul" style="background:#2563eb"></button>
+          <button class="sug-dot" data-cor="rosa" aria-label="Cor rosa" style="background:#db2777"></button>
+          <button class="sug-dot" data-cor="roxo" aria-label="Cor roxo" style="background:#7c3aed"></button>
+        </div>
+        <button class="sug-item" id="sugTitle">Trocar o título</button>
+      </div>
+      </div>
     </aside>
   </main>
 
@@ -273,9 +329,10 @@ const BASE = '__BASE__';
 const $ = id => document.getElementById(id);
 const state = {
   projects: [], project: null, files: {}, buffers: {}, openTabs: [], activeFile: '',
-  dirty: false, device: 'desktop', mode: 'code', zoom: 13,
+  dirty: false, device: 'desktop', mode: 'code', zoom: 13, currentPreviewPath: 'index.html',
   undo: {}, redo: {}, messages: [], pedidos: [], conexao: null, connections: [],
-  settings: null, lastMsgId: '', logs: [], errCount: 0, consoleCount: 0, pollTimer: null
+  settings: null, lastMsgId: '', logs: [], errCount: 0, consoleCount: 0, pollTimer: null,
+  user: null, viewAs: null, notifSeen: {}, melhorias: [], melhoriasPrev: {}
 };
 function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 function toast(msg, err){
@@ -293,7 +350,9 @@ function logLine(tipo, texto){
 }
 window.addEventListener('error', e => logLine('erro', String(e.message || 'erro')));
 async function api(method, path, body){
-  const r = await fetch(path, { method, headers: { 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
+  const headers = { 'Content-Type': 'application/json' };
+  if (state.viewAs) headers['x-view-as'] = String(state.viewAs.id);
+  const r = await fetch(path, { method, headers, body: body ? JSON.stringify(body) : undefined });
   let j = {}; try { j = await r.json(); } catch(_){}
   if (!r.ok) throw new Error(j.message || ('Erro ' + r.status));
   return j;
@@ -305,14 +364,25 @@ function modalHead(t){ return '<h2>' + esc(t) + '</h2>'; }
 function modalCloseRow(){ return '<div class="row"><button onclick="closeModal()">Fechar</button></div>'; }
 // ---------- autenticação ----------
 let authMode = 'login';
+function showChangePassword(){
+  $('authForm').style.display = 'none';
+  $('requestForm').style.display = 'none';
+  $('changeForm').style.display = 'grid';
+  $('authHint').textContent = 'Falta só criar sua senha.';
+}
 async function initAuth(){
   try {
     const s = await api('GET', 'api/auth/state');
+    state.user = s.user || null;
+    if (s.authed && s.mustChangePassword) return showChangePassword();
     if (s.authed) return startApp();
     authMode = s.needsSetup ? 'setup' : 'login';
-    $('authHint').textContent = s.needsSetup ? 'Primeiro acesso: cria a senha do painel (mínimo 6 caracteres, pode ser só números).' : 'Entra com a senha do painel.';
+    $('authHint').textContent = s.needsSetup ? 'Primeiro acesso: cria a conta master (login, senha de pelo menos 6 caracteres — pode ser só números).' : 'Entra com seu login e senha.';
+    $('authNome').style.display = s.needsSetup ? 'block' : 'none';
     $('authPass2').style.display = s.needsSetup ? 'block' : 'none';
-    $('authBtn').textContent = s.needsSetup ? 'Criar senha e entrar' : 'Entrar';
+    if (s.needsSetup) $('authLogin').value = 'master';
+    $('authMigrated').style.display = (!s.needsSetup && s.migrated) ? 'block' : 'none';
+    $('authBtn').textContent = s.needsSetup ? 'Criar conta master e entrar' : 'Entrar';
   } catch(e){ $('authErr').textContent = 'Não consegui falar com o servidor. Recarrega a página.'; }
 }
 $('authForm').addEventListener('submit', async e => {
@@ -322,26 +392,79 @@ $('authForm').addEventListener('submit', async e => {
   try {
     if (authMode === 'setup') {
       if (senha !== $('authPass2').value) { $('authErr').textContent = 'As senhas não conferem.'; return; }
-      await api('POST', 'api/auth/setup', { senha });
+      const r = await api('POST', 'api/auth/setup', { nome: $('authNome').value, login: $('authLogin').value, senha });
+      state.user = r.user;
     } else {
-      await api('POST', 'api/auth/login', { senha });
+      const r = await api('POST', 'api/auth/login', { login: $('authLogin').value, senha });
+      state.user = r.user;
+      if (r.mustChangePassword) return showChangePassword();
     }
     startApp();
   } catch(err){ $('authErr').textContent = err.message; }
 });
+$('authRequestLink').addEventListener('click', () => { $('authForm').style.display = 'none'; $('requestForm').style.display = 'grid'; $('authHint').textContent = 'Solicitar acesso ao PrismaStudio'; });
+$('reqBack').addEventListener('click', () => { $('requestForm').style.display = 'none'; $('authForm').style.display = 'grid'; initAuth(); });
+$('requestForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  $('reqErr').textContent = '';
+  try {
+    const r = await api('POST', 'api/auth/request-access', { nome: $('reqNome').value, contato: $('reqContato').value, mensagem: $('reqMsg').value });
+    $('reqErr').style.color = '#bbf7d0'; $('reqErr').textContent = r.message;
+    $('reqNome').value = ''; $('reqContato').value = ''; $('reqMsg').value = '';
+  } catch(err){ $('reqErr').style.color = ''; $('reqErr').textContent = err.message; }
+});
+$('changeForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  $('changeErr').textContent = '';
+  if ($('changePass').value !== $('changePass2').value) { $('changeErr').textContent = 'As senhas não conferem.'; return; }
+  try {
+    await api('POST', 'api/auth/password', { nova: $('changePass').value });
+    if (state.user) state.user.tempSenha = false;
+    startApp();
+  } catch(err){ $('changeErr').textContent = err.message; }
+});
 $('btnLogout').addEventListener('click', async () => { try { await api('POST', 'api/auth/logout', {}); } catch(_){} location.reload(); });
 
 // ---------- app ----------
+function renderUserChip(){
+  const u = state.user;
+  const chip = $('userChip');
+  if (!u) { chip.style.display = 'none'; return; }
+  chip.style.display = 'inline-block';
+  chip.textContent = (u.papel === 'master' ? '👑 ' : '') + u.nome + ' · ' + u.papel;
+  document.body.classList.toggle('readonly', u.papel === 'visualizador');
+  $('editor').readOnly = u.papel === 'visualizador';
+}
+async function refreshMasterBadge(){
+  if (!state.user || state.user.papel !== 'master') return;
+  try {
+    const r = await api('GET', 'api/master/counts');
+    const n = r.counts.solicitacoesPendentes || 0;
+    const b = $('masterBadge');
+    b.style.display = n > 0 ? 'block' : 'none';
+    b.textContent = n;
+  } catch(_){}
+}
 async function startApp(){
   $('authScreen').style.display = 'none';
   $('appScreen').style.display = 'flex';
+  renderUserChip();
+  $('sugHint').style.display = (state.user && !state.user.sugHintSeen) ? 'block' : 'none';
   try {
     const r = await api('GET', 'api/projects');
     state.projects = r.projects; state.conexao = r.conexao;
     renderProjectSelect(); renderConnPill();
     const s = await api('GET', 'api/settings'); state.settings = s;
     await loadConnections();
+    await loadGitStatus().catch(() => {});
+    await loadDeployStatus().catch(() => {});
+    const qp = new URLSearchParams(location.search);
+    if (qp.get('git') === 'ok') { toast('GitHub conectado ✓'); openSync(); }
+    else if (qp.get('git') === 'erro') { toast(qp.get('motivo') || 'A conexão com o GitHub não deu certo.', true); openSync(); }
+    if (qp.get('git')) history.replaceState(null, '', location.pathname);
     if (state.projects.length) await loadProject(state.projects[0].id);
+    refreshMasterBadge();
+    refreshBell();
     startPolling();
   } catch(e){ toast(e.message, true); }
 }
@@ -361,15 +484,41 @@ async function loadProject(id, keepFile){
   state.openTabs = ['index.html', 'css/styles.css', 'js/script.js'].filter(p => state.files[p] !== undefined);
   if (!state.openTabs.length && r.files.length) state.openTabs = [r.files[0].path];
   setActiveFile(keepFile && state.files[keepFile] !== undefined ? keepFile : (state.openTabs[0] || ''));
+  state.currentPreviewPath = 'index.html';
   renderProjectSelect(); renderTree(); renderMessages(); renderQueue(); renderProjInfo(); renderGithubBtn();
-  $('previewUrl').textContent = location.origin + BASE + '/preview/' + state.project.id + '/';
+  $('previewUrl').textContent = location.origin + BASE + '/preview/' + state.project.id + '/index.html';
   updatePreview(); fillVisual();
 }
 function renderProjInfo(){
   if (!state.project) return;
-  $('projInfo').innerHTML = esc(state.project.name) + '<br>Versão do projeto: v' + state.project.version + '<br>' + Object.keys(state.files).length + ' arquivos';
+  const p = state.project;
+  const shares = (p.compartilhadoCom || []).length;
+  $('projInfo').innerHTML = esc(p.name) + '<br>Versão do projeto: v' + p.version + '<br>' + Object.keys(state.files).length + ' arquivos' +
+    (p.dono ? '<br>Dono: ' + esc(p.dono.nome) : '') + (shares ? '<br>Compartilhado com ' + shares + ' pessoa(s)' : '');
+  const podeCompartilhar = state.user && (state.user.papel === 'master' || p.ownerId === state.user.id);
+  $('btnShare').style.display = podeCompartilhar ? 'inline-block' : 'none';
 }
-function renderGithubBtn(){ $('btnGithub').classList.toggle('on', !!(state.project && state.project.githubRepo)); }
+function renderGithubBtn(){
+  const g = state.git || {};
+  $('btnGithub').classList.toggle('on', !!g.conectado);
+  $('btnGithub').textContent = g.conectado ? ('🐙 @' + (g.login || 'GitHub')) : '🐙 GitHub';
+}
+async function loadGitStatus(){
+  const r = await api('GET', 'api/git/status');
+  state.git = r.git; renderGithubBtn();
+  return r.git;
+}
+function renderDeployPill(){
+  const d = state.deploy || {};
+  const pill = $('deployPill');
+  pill.textContent = d.conectado ? 'Deploy conectado' : 'Deploy: não conectado';
+  pill.classList.toggle('on', !!d.conectado);
+}
+async function loadDeployStatus(){
+  const r = await api('GET', 'api/deploy/status');
+  state.deploy = r.deploy; renderDeployPill();
+  return r.deploy;
+}
 function renderConnPill(){
   const c = state.conexao || {};
   const pill = $('connPill');
@@ -468,7 +617,6 @@ $('editor').addEventListener('input', () => {
     state.redo[p] = [];
   }, 500);
   syncEditorView(); updateDirty(); renderTabs();
-  clearTimeout(previewTimer); previewTimer = setTimeout(updatePreview, 350);
 });
 $('editor').addEventListener('keyup', syncEditorView);
 $('editor').addEventListener('click', syncEditorView);
@@ -479,6 +627,7 @@ $('editor').addEventListener('keydown', e => {
 function updateDirty(){
   state.dirty = Object.keys(state.buffers).some(p => state.buffers[p] !== state.files[p]);
   $('unsaved').style.display = state.dirty ? 'inline' : 'none';
+  $('unsavedNote').style.display = state.dirty ? 'inline' : 'none';
 }
 async function saveActive(){
   const p = state.activeFile; if (!p || !state.project) return;
@@ -517,23 +666,51 @@ function setZoom(z){
 }
 
 // ---------- preview ----------
-function buildSrcdoc(){
-  let html = state.buffers['index.html'] !== undefined ? state.buffers['index.html'] : (state.files['index.html'] || '<h1>Sem index.html</h1>');
-  html = html.replace(/<link[^>]+href=["']([^"']+\.css)["'][^>]*>/gi, (m, href) => {
-    const css = state.buffers[href] !== undefined ? state.buffers[href] : state.files[href];
-    return css !== undefined ? '<style>' + css + '</style>' : m;
-  });
-  html = html.replace(/<script[^>]+src=["']([^"']+\.js)["'][^>]*><\/script>/gi, (m, src) => {
-    const js = state.buffers[src] !== undefined ? state.buffers[src] : state.files[src];
-    return js !== undefined ? '<script>' + String(js).replace(/<\/script>/gi, '<\\/script>') + '</script>' : m;
-  });
-  return html;
+function previewSrc(){
+  if (!state.project) return 'about:blank';
+  const page = state.currentPreviewPath || 'index.html';
+  return 'preview/' + state.project.id + '/' + page + '?v=' + state.project.version + (state.mode === 'visual' ? '&visual=1' : '');
 }
 function updatePreview(){
   const f = $('previewFrame');
   f.className = state.device === 'desktop' ? '' : state.device;
-  f.srcdoc = buildSrcdoc();
+  f.removeAttribute('srcdoc');
+  f.src = previewSrc();
 }
+$('previewFrame').addEventListener('load', () => {
+  const f = $('previewFrame');
+  try {
+    const loc = f.contentWindow.location;
+    const m = loc.pathname.match(/\/preview\/\d+\/(.*)$/);
+    if (m) {
+      const page = decodeURIComponent(m[1]) || 'index.html';
+      state.currentPreviewPath = page;
+      $('previewUrl').textContent = loc.origin + loc.pathname;
+    }
+    const doc = f.contentWindow.document;
+    if (doc && doc.querySelector('[data-prisma-404]') && state.currentPreviewPath !== 'index.html') {
+      state.currentPreviewPath = 'index.html';
+      updatePreview();
+    }
+  } catch(_){}
+});
+window.addEventListener('message', async e => {
+  const d = e.data || {};
+  if (d.prismaPreview && d.type === 'form-demo') { toast('Formulário de demonstração — no site publicado ele envia de verdade'); return; }
+  if (!d.prismaEditor || d.type !== 'salvar-secoes' || !state.project || typeof d.html !== 'string') return;
+  const pagePath = state.currentPreviewPath || 'index.html';
+  const prev = state.buffers[pagePath];
+  (state.undo[pagePath] = state.undo[pagePath] || []).push(prev);
+  state.redo[pagePath] = [];
+  state.buffers[pagePath] = d.html;
+  try {
+    const r = await api('POST', 'api/files/save', { projectId: state.project.id, path: pagePath, content: d.html });
+    state.files[pagePath] = d.html; state.project.version = r.version;
+    updateDirty(); renderTabs(); renderProjInfo();
+    if (state.activeFile === pagePath) { $('editor').value = d.html; syncEditorView(); }
+    toast(d.acao === 'mover' ? 'Seção movida ✓' : (d.acao === 'fechar' ? 'Seção fechada ✓ (Desfazer volta ela)' : 'Texto salvo ✓'));
+  } catch(err){ toast(err.message, true); }
+});
 $('btnRefresh').addEventListener('click', updatePreview);
 $('btnFull').addEventListener('click', () => { if (state.project) window.open('preview/' + state.project.id + '/', '_blank'); });
 $('deviceSeg').addEventListener('click', e => {
@@ -598,14 +775,68 @@ function copyText(t){
 }
 function renderQueue(){
   const bar = $('queueBar');
-  const ativos = state.pedidos.filter(p => p.status === 'em_construcao' || p.status === 'pendente')
+  const ativos = state.pedidos.filter(p => p.status === 'em_construcao' || p.status === 'pendente' || p.status === 'aguardando_chave')
     .sort((a, b) => (a.posicao || 99) - (b.posicao || 99));
   if (!ativos.length) { bar.innerHTML = '<span class="qchip">Fila vazia — manda um pedido ✦</span>'; return; }
   bar.innerHTML = ativos.map(p => {
-    const label = p.fila === 'fazendoAgora' ? '🔨 Fazendo agora' : (p.fila === 'proxima' ? '⏭️ Próxima' : 'Na fila #' + (p.posicao || ''));
+    const label = p.status === 'aguardando_chave' ? '⏳ Aguardando chave de IA' : (p.fila === 'fazendoAgora' ? '🔨 Fazendo agora' : (p.fila === 'proxima' ? '⏭️ Próxima' : 'Na fila #' + (p.posicao || '')));
     const cls = p.fila === 'fazendoAgora' ? 'now' : (p.fila === 'proxima' ? 'next' : '');
     return '<span class="qchip ' + cls + '" title="' + esc(p.texto) + '">' + label + ': ' + esc(String(p.texto).slice(0, 42)) + '</span>';
   }).join('');
+}
+function renderBell(n){
+  const b = $('bellBadge');
+  b.style.display = n > 0 ? 'block' : 'none';
+  b.textContent = n;
+}
+async function refreshBell(){
+  try { const r = await api('GET', 'api/notifications'); renderBell(r.naoLidas); for (const n of r.notifications) state.notifSeen[n.id] = true; } catch(_){}
+}
+async function openNotifications(){
+  let r;
+  try { r = await api('GET', 'api/notifications'); } catch(e){ toast(e.message, true); return; }
+  openModal(modalHead('🔔 Notificações') +
+    '<div id="notifList">' + (r.notifications.map(n =>
+      '<div class="conn-item" style="' + (n.lida ? 'opacity:.65' : '') + '"><div class="grow"><b>' + esc(n.titulo) + '</b><br><span class="small">' + esc(n.texto) + '<br>' + new Date(n.criadaEm).toLocaleString('pt-BR') + '</span>' +
+      (n.link ? '<br><a href="' + esc(n.link) + '" target="_blank" rel="noopener" style="color:var(--cyan)">Abrir site ↗</a>' : '') + '</div></div>').join('') || '<p class="small">Nenhuma notificação ainda.</p>') + '</div>' +
+    '<div class="row"><button id="notifReadAll">Marcar todas como lidas</button><button onclick="closeModal()">Fechar</button></div>');
+  $('notifReadAll').addEventListener('click', async () => {
+    try { await api('POST', 'api/notifications/read', { todas: true }); renderBell(0); toast('Notificações marcadas como lidas ✓'); openNotifications(); } catch(e){ toast(e.message, true); }
+  });
+}
+async function enterViewAs(u){
+  state.viewAs = { id: u.id, nome: u.nome };
+  closeModal();
+  $('viewAsBanner').style.display = 'flex';
+  $('viewAsTxt').textContent = 'Você está vendo o painel de ' + u.nome + ' (somente leitura)';
+  document.body.classList.add('readonly');
+  await loadProjects();
+  if (state.projects.length) await loadProject(state.projects[0].id);
+}
+async function exitViewAs(){
+  state.viewAs = null;
+  $('viewAsBanner').style.display = 'none';
+  document.body.classList.toggle('readonly', !!(state.user && state.user.papel === 'visualizador'));
+  await loadProjects();
+  if (state.projects.length) await loadProject(state.projects[0].id);
+}
+async function openViewLink(){
+  if (!state.project) return;
+  let st = { enabled: false, viewUrl: '' };
+  try { st = await api('GET', 'api/projects/' + state.project.id + '/view-link'); } catch(e){ toast(e.message, true); return; }
+  openModal(modalHead('🔗 Link de visualização — ' + state.project.name) +
+    '<p class="small">Qualquer pessoa com este link vê o site, sem login e sem poder editar. Você pode revogar quando quiser.</p>' +
+    (st.enabled && st.viewUrl
+      ? '<div class="field"><label>Link público</label><input id="vlUrl" readonly value="' + esc(st.viewUrl) + '" /></div><div class="row"><button id="vlCopy">Copiar link</button><a href="' + esc(st.viewUrl) + '" target="_blank" rel="noopener"><button type="button">Abrir</button></a><button class="btn-red" id="vlRevoke">Revogar link</button></div>'
+      : '<p class="small">O link está desativado.</p><div class="row"><button class="btn-blue" id="vlEnable">Ativar link de visualização</button></div>') +
+    '<div class="row"><button onclick="closeModal()">Fechar</button></div>');
+  const en = $('vlEnable'); if (en) en.addEventListener('click', async () => {
+    try { const r = await api('POST', 'api/projects/' + state.project.id + '/view-link', { enabled: true }); toast(r.message); openViewLink(); } catch(e){ toast(e.message, true); }
+  });
+  const rv = $('vlRevoke'); if (rv) rv.addEventListener('click', async () => {
+    try { const r = await api('POST', 'api/projects/' + state.project.id + '/view-link', { enabled: false }); toast(r.message); openViewLink(); } catch(e){ toast(e.message, true); }
+  });
+  const cp = $('vlCopy'); if (cp) cp.addEventListener('click', () => copyText($('vlUrl').value));
 }
 async function sendPedido(texto){
   if (!state.project) return;
@@ -622,7 +853,33 @@ $('chatForm').addEventListener('submit', e => {
   $('chatInput').value = '';
   sendPedido(v);
 });
-$('chips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) sendPedido(b.textContent.trim()); });
+function fecharSugMenu(){ $('sugMenu').style.display = 'none'; }
+function abrirSugMenu(){
+  $('sugMenu').style.display = 'block';
+  if ($('sugHint').style.display !== 'none') {
+    $('sugHint').style.display = 'none';
+    api('POST', 'api/me/hint', { seen: true }).catch(() => {});
+  }
+}
+$('btnSug').addEventListener('click', e => {
+  e.stopPropagation();
+  if ($('sugMenu').style.display === 'none') abrirSugMenu(); else fecharSugMenu();
+});
+document.addEventListener('click', e => {
+  if ($('sugMenu').style.display !== 'none' && !e.target.closest('#sugMenu') && !e.target.closest('#btnSug')) fecharSugMenu();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') fecharSugMenu(); });
+$('sugMenu').addEventListener('click', e => {
+  const cor = e.target.closest('[data-cor]');
+  if (cor) { fecharSugMenu(); sendPedido('Mude a cor para ' + cor.dataset.cor); return; }
+  const item = e.target.closest('[data-send]');
+  if (item) { fecharSugMenu(); sendPedido(item.dataset.send); }
+});
+$('sugTitle').addEventListener('click', () => {
+  fecharSugMenu();
+  $('chatInput').value = 'Troque o título para ';
+  $('chatInput').focus();
+});
 $('cardBuild').addEventListener('click', () => { switchTab('panelAi'); $('chatInput').focus(); });
 $('cardPlan').addEventListener('click', () => sendPedido('Planeje o próximo passo deste projeto: o que melhorar primeiro e em que ordem.'));
 $('cardSync').addEventListener('click', openSync);
@@ -651,7 +908,26 @@ function startPolling(){
     if (!state.project) return;
     try {
       const u = await api('GET', 'api/updates?projectId=' + state.project.id + '&sinceMsg=' + encodeURIComponent(state.lastMsgId || ''));
+      if (u.notificacoes) {
+        renderBell(u.notificacoes.naoLidas);
+        for (const n of (u.notificacoes.recentes || [])) {
+          if (!n.lida && !state.notifSeen[n.id]) { state.notifSeen[n.id] = true; toast('🔔 ' + n.titulo); }
+        }
+      }
       state.conexao = u.conexao; renderConnPill();
+      if (Array.isArray(u.melhorias)) {
+        const prev = state.melhoriasPrev || {};
+        for (const m of u.melhorias) {
+          if (prev[m.id] && prev[m.id] !== m.status) {
+            if (m.status === 'em_construcao') toast('🔨 Sua melhoria entrou em construção');
+            if (m.status === 'publicada') toast('✅ Melhoria publicada na v' + (m.versao || '') + ' — atualize pela ⚙');
+          }
+          prev[m.id] = m.status;
+        }
+        state.melhoriasPrev = prev;
+        state.melhorias = u.melhorias;
+        if ($('melMsgs')) renderMelhorias();
+      }
       const newMsgs = (u.messages || []).filter(m => !state.messages.some(x => x.id === m.id));
       state.pedidos = u.pedidos || state.pedidos;
       renderQueue();
@@ -695,28 +971,465 @@ function cliCommands(){
     'git remote add origin https://github.com/' + user + '/' + repo + '.git',
     'git branch -M ' + branch, 'git push -u origin ' + branch].join('\n');
 }
-function openSync(){
+async function openSync(){
   if (!state.project) return;
   const p = state.project;
-  openModal(modalHead('Sincronizar — GitHub') +
-    '<p class="small">Projeto: <b>' + esc(p.name) + '</b> (v' + p.version + ')<br>Repositório: ' + (p.githubRepo ? esc((p.githubUser ? p.githubUser + '/' : '') + p.githubRepo) + ' · branch ' + esc(p.githubBranch || 'main') : 'ainda não configurado (configura na ⚙ → GitHub)') + '</p>' +
-    '<div class="row"><button class="btn-blue" id="syPublish">Publicar no GitHub</button><button id="syClaude">Publicar no GitHub pela Muse</button></div>' +
-    '<div class="sec"><h3>Baixar e comandos</h3><div class="row"><a href="api/github/zip?projectId=' + p.id + '"><button>⬇ Baixar ZIP do projeto</button></a><button id="syCopyCli">Copiar comandos CLI</button></div>' +
-    '<pre style="margin-top:10px">' + esc(cliCommands()) + '</pre></div>' +
+  let g = state.git || {};
+  try { g = await loadGitStatus(); } catch(_){}
+  const metodoTxt = g.metodo === 'oauth' ? 'OAuth' : (g.metodo === 'token' ? 'token' : '');
+  const statusHtml = g.conectado
+    ? '<div style="display:flex;gap:10px;align-items:center">' + (g.avatar ? '<img src="' + esc(g.avatar) + '" alt="" style="width:38px;height:38px;border-radius:50%" />' : '') + '<p class="small" style="font-size:14px">Conectado como <b>@' + esc(g.login || '') + '</b>' + (metodoTxt ? ' via ' + metodoTxt : '') + ' · token ' + esc(g.tokenMascarado || '') + '</p></div>'
+    : '<p class="small" style="font-size:14px">Desconectado — escolhe uma aba para conectar.</p>';
+  const connectedHtml = g.conectado ?
+    '<div class="sec"><h3>Publicar este projeto</h3>' +
+    '<div class="field"><label>Usuário</label><input id="gitUser" value="' + esc(p.githubUser || g.login || '') + '" /></div>' +
+    '<div class="field"><label>Repositório</label><input id="gitRepo" value="' + esc(p.githubRepo || p.slug || '') + '" /></div>' +
+    '<div class="field"><label>Branch</label><input id="gitBranch" value="' + esc(p.githubBranch || 'main') + '" /></div>' +
+    '<div class="row"><button id="gitRepoSave">Salvar repositório</button><button class="btn-blue" id="gitPublish">Publicar agora</button><a href="api/github/zip?projectId=' + p.id + '"><button>⬇ Baixar ZIP</button></a><button id="gitClaude">Publicar pela Muse</button><button class="btn-red" id="gitDisconnect">Desconectar</button></div></div>' : '';
+  openModal(modalHead('Conectar ao GitHub') + statusHtml +
+    '<div class="seg" style="margin:14px 0 4px"><button data-gtab="github" class="on-blue">GitHub</button><button data-gtab="google">Google</button><button data-gtab="cli">CLI</button></div>' +
+    '<div id="gtab-github">' +
+    '<div class="sec" style="border-top:0;margin-top:0;padding-top:8px"><h3>Autorizar com GitHub (OAuth)</h3>' +
+    '<p class="small">Cria um OAuth App em <a href="https://github.com/settings/developers" target="_blank" rel="noopener" style="color:var(--cyan)">github.com/settings/developers</a> e cola esta Callback URL nele:</p>' +
+    '<div class="field"><label>Callback URL</label><input id="gitCallback" readonly value="' + esc(g.callbackUrl || '') + '" /></div>' +
+    '<div class="row"><button id="gitCallbackCopy">Copiar Callback URL</button></div>' +
+    '<div class="field"><label>Client ID</label><input id="gitClientId" value="' + esc(g.clientId || '') + '" placeholder="Ov23li…" autocomplete="off" /></div>' +
+    '<div class="field"><label>Client Secret (fica só no servidor' + (g.clientSecretSalvo ? ' — salvo: ' + esc(g.clientSecretMascarado) : '') + ')</label><input id="gitClientSecret" type="password" placeholder="••••••••" autocomplete="off" /></div>' +
+    '<div class="row"><button id="gitOAuthSave">Salvar OAuth App</button><button class="btn-blue" id="gitAuthorize">Autorizar com GitHub</button></div></div>' +
+    '<div class="sec"><h3>Token manual</h3>' +
+    '<p class="small">Gera um token em <a href="https://github.com/settings/tokens/new?scopes=repo&description=PrismaStudio" target="_blank" rel="noopener" style="color:var(--cyan)">github.com/settings/tokens/new</a> (permissão repo) e cola aqui:</p>' +
+    '<div class="field"><label>Token (mascarado, só no servidor)</label><input id="gitToken" type="password" placeholder="ghp_…" autocomplete="off" /></div>' +
+    '<div class="row"><button class="btn-blue" id="gitTokenSave">Salvar e testar</button></div></div></div>' +
+    '<div id="gtab-google" style="display:none">' +
+    '<div class="sec" style="border-top:0;margin-top:0;padding-top:8px"><h3>Entrar com Google</h3>' +
+    '<p class="small">O GitHub aceita entrar com a conta Google na página de login dele. Faz assim:</p>' +
+    '<ol class="small" style="margin:10px 0 10px 18px;line-height:1.9"><li>Toca no botão abaixo e entra com o Google no GitHub.</li><li>Volta para esta tela.</li><li>Na aba GitHub, cola o token ou toca em Autorizar com GitHub.</li></ol>' +
+    '<div class="row"><a href="https://github.com/login" target="_blank" rel="noopener"><button class="btn-blue">Entrar com Google no GitHub</button></a></div></div></div>' +
+    '<div id="gtab-cli" style="display:none">' +
+    '<div class="sec" style="border-top:0;margin-top:0;padding-top:8px"><h3>GitHub CLI (gh)</h3>' +
+    '<pre>gh auth login\ngh auth status\ngh repo create ' + esc(p.slug || 'meu-projeto') + ' --public --source=. --push</pre>' +
+    '<div class="row"><button id="gitCliCopy">Copiar comandos gh</button><button class="btn-blue" id="gitCliCheck">Verificar CLI no servidor</button></div>' +
+    '<p class="small" id="gitCliResult"></p></div>' +
+    '<div class="sec"><h3>Git deste projeto</h3><pre>' + esc(cliCommands()) + '</pre>' +
+    '<div class="row"><button id="gitCmdCopy">Copiar comandos Git</button></div></div></div>' +
+    connectedHtml +
     '<div class="row"><button onclick="closeModal()">Fechar</button></div>');
-  $('syPublish').addEventListener('click', async () => {
-    const b = $('syPublish'); b.disabled = true; b.textContent = 'Publicando…';
-    try {
-      const r = await api('POST', 'api/github/publish', { projectId: p.id });
-      toast('Publicado ✓ ' + r.repoUrl); closeModal(); await refreshFromServer(false);
-    } catch(e){ toast(e.message, true); b.disabled = false; b.textContent = 'Publicar no GitHub'; }
+  document.querySelectorAll('[data-gtab]').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-gtab]').forEach(x => x.classList.toggle('on-blue', x === b));
+    for (const t of ['github', 'google', 'cli']) $('gtab-' + t).style.display = t === b.dataset.gtab ? 'block' : 'none';
+  }));
+  $('gitCallbackCopy').addEventListener('click', () => copyText($('gitCallback').value));
+  const saveOAuth = async () => {
+    const r = await api('POST', 'api/git/oauth-config', { clientId: $('gitClientId').value, clientSecret: $('gitClientSecret').value });
+    state.git = r.git; return r;
+  };
+  $('gitOAuthSave').addEventListener('click', async () => { try { const r = await saveOAuth(); toast(r.message); $('gitClientSecret').value = ''; } catch(e){ toast(e.message, true); } });
+  $('gitAuthorize').addEventListener('click', async () => {
+    try { await saveOAuth(); location.href = 'auth/github'; } catch(e){ toast(e.message, true); }
   });
-  $('syClaude').addEventListener('click', async () => {
+  $('gitTokenSave').addEventListener('click', async () => {
+    const b = $('gitTokenSave'); b.disabled = true; b.textContent = 'Testando…';
+    try { const r = await api('POST', 'api/git/token', { token: $('gitToken').value }); state.git = r.git; renderGithubBtn(); toast(r.message); openSync(); }
+    catch(e){ toast(e.message, true); b.disabled = false; b.textContent = 'Salvar e testar'; }
+  });
+  $('gitCliCopy').addEventListener('click', () => copyText('gh auth login\ngh auth status\ngh repo create ' + (p.slug || 'meu-projeto') + ' --public --source=. --push'));
+  $('gitCmdCopy').addEventListener('click', () => copyText(cliCommands()));
+  $('gitCliCheck').addEventListener('click', async () => {
+    const b = $('gitCliCheck'); b.disabled = true; b.textContent = 'Verificando…';
+    try { const r = await api('GET', 'api/git/cli'); $('gitCliResult').textContent = r.cli.mensagem; }
+    catch(e){ $('gitCliResult').textContent = e.message; }
+    b.disabled = false; b.textContent = 'Verificar CLI no servidor';
+  });
+  if (g.conectado) {
+    $('gitRepoSave').addEventListener('click', async () => {
+      try { const r = await api('POST', 'api/projects/' + p.id + '/github', { user: $('gitUser').value, repo: $('gitRepo').value, branch: $('gitBranch').value }); state.project = r.project; toast(r.message); }
+      catch(e){ toast(e.message, true); }
+    });
+    $('gitPublish').addEventListener('click', async () => {
+      const b = $('gitPublish'); b.disabled = true; b.textContent = 'Publicando…';
+      try { const r = await api('POST', 'api/github/publish', { projectId: p.id }); toast('Publicado ✓ ' + r.repoUrl); await loadGitStatus(); await refreshFromServer(false); }
+      catch(e){ toast(e.message, true); }
+      b.disabled = false; b.textContent = 'Publicar agora';
+    });
+    $('gitClaude').addEventListener('click', async () => {
+      try { await api('POST', 'api/github/pedido', { projectId: p.id }); closeModal(); await refreshFromServer(true); toast('Pedido de publicação na fila para a Muse ✓'); }
+      catch(e){ toast(e.message, true); }
+    });
+    $('gitDisconnect').addEventListener('click', async () => {
+      try { const r = await api('POST', 'api/git/disconnect', {}); state.git = r.git; renderGithubBtn(); toast(r.message); openSync(); }
+      catch(e){ toast(e.message, true); }
+    });
+  }
+}
+function melChip(m){
+  if (m.status === 'em_construcao') return '🔨 Fazendo agora';
+  if (m.status === 'publicada') return '✅ Publicada v' + (m.versao || '');
+  if (m.status === 'erro') return '⚠️ Erro';
+  if (m.fila === 'proxima') return '⏭️ Próxima';
+  return 'Na fila #' + (m.posicao || '');
+}
+function renderMelhorias(){
+  const box = $('melMsgs'); if (!box) return;
+  const list = state.melhorias || [];
+  const bar = $('melQueue');
+  const ativos = list.filter(m => m.status === 'em_construcao' || m.status === 'pendente');
+  bar.innerHTML = ativos.length ? ativos.map(m => '<span class="qchip' + (m.fila === 'fazendoAgora' ? ' now' : (m.fila === 'proxima' ? ' next' : '')) + '">' + melChip(m) + ': ' + esc(String(m.texto).slice(0, 36)) + '</span>').join('') : '<span class="qchip">Fila vazia 💡</span>';
+  if (!list.length) {
+    box.innerHTML = '<p class="small" style="font-size:14px">Peça uma melhoria no PrismaStudio — ex.: \'deixa o botão de publicar maior\'. A Muse constrói, publica a atualização e você aplica aqui na ⚙, um pedido por vez.</p>';
+    return;
+  }
+  box.innerHTML = list.map(m => {
+    let h = '<div class="msg user">' + esc(m.texto);
+    if (m.temFoto) h += '<br><img src="api/melhorias/foto/' + m.id + '" alt="Foto da melhoria" style="max-width:220px;border-radius:6px;margin-top:8px" />';
+    h += '<br><span class="qchip" style="margin-top:8px;display:inline-block">' + melChip(m) + '</span></div>';
+    for (const r of (m.respostas || [])) h += '<div class="msg ai">' + esc(r.texto) + '</div>';
+    return h;
+  }).join('');
+  box.scrollTop = box.scrollHeight;
+}
+async function loadMelhorias(){
+  const r = await api('GET', 'api/melhorias');
+  state.melhorias = r.melhorias || [];
+  renderMelhorias();
+  return state.melhorias;
+}
+async function openMelhorias(){
+  openModal(modalHead('💡 Melhorias do PrismaStudio') +
+    '<p class="small">Melhorias do PrismaStudio — peça mudanças no sistema</p>' +
+    '<div id="melQueue" style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0"></div>' +
+    '<div id="melMsgs" style="display:flex;flex-direction:column;gap:10px;max-height:46vh;overflow:auto;padding:4px 2px"></div>' +
+    '<div id="melFotoPrev" style="margin-top:8px"></div>' +
+    '<form id="melForm" style="display:flex;gap:8px;margin-top:10px">' +
+    '<button type="button" id="melFotoBtn" title="Anexar foto" style="min-width:52px">📷</button>' +
+    '<input type="file" id="melFotoInput" accept="image/*" style="display:none" />' +
+    '<input id="melInput" placeholder="Ex.: deixa o botão de publicar maior…" autocomplete="off" style="flex:1;min-width:0" />' +
+    '<button class="btn-blue" type="submit" aria-label="Enviar melhoria">➤</button></form>' +
+    '<div class="row"><button onclick="closeModal()">Fechar</button></div>');
+  let fotoData = null;
+  $('melFotoBtn').addEventListener('click', () => $('melFotoInput').click());
+  $('melFotoInput').addEventListener('change', e => {
+    const f = e.target.files && e.target.files[0];
+    if (!f) return;
+    if (f.size > 5 * 1024 * 1024) { toast('A foto é grande demais (máximo 5 MB).', true); return; }
+    const rd = new FileReader();
+    rd.onload = () => {
+      fotoData = { base64: String(rd.result), tipo: f.type };
+      $('melFotoPrev').innerHTML = '<img src="' + fotoData.base64 + '" alt="" style="max-width:140px;border-radius:6px" /> <button type="button" id="melFotoRemove">Remover foto</button>';
+      $('melFotoRemove').addEventListener('click', () => { fotoData = null; $('melFotoPrev').innerHTML = ''; $('melFotoInput').value = ''; });
+    };
+    rd.readAsDataURL(f);
+  });
+  $('melForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const texto = $('melInput').value.trim();
+    if (!texto && !fotoData) { toast('Escreve a melhoria ou anexa uma foto.', true); return; }
+    try {
+      let fotoId = '';
+      if (fotoData) { const fr = await api('POST', 'api/melhorias/foto', fotoData); fotoId = fr.fotoId; }
+      await api('POST', 'api/melhorias', { texto, fotoId });
+      $('melInput').value = ''; fotoData = null; $('melFotoPrev').innerHTML = ''; $('melFotoInput').value = '';
+      await loadMelhorias();
+      toast('Melhoria na fila 💡');
+    } catch(err){ toast(err.message, true); }
+  });
+  try { await loadMelhorias(); } catch(e){ toast(e.message, true); }
+}
+async function openMaster(){
+  let users = [], counts = { ativos: 0, solicitacoesPendentes: 0 };
+  try { const r = await api('GET', 'api/master/users'); users = r.users; counts = r.counts; } catch(e){ toast(e.message, true); return; }
+  openModal(modalHead('👑 Área Master') +
+    '<p class="small" id="masterCountsHead">' + counts.ativos + ' usuário(s) ativo(s) · ' + counts.solicitacoesPendentes + ' solicitação(ões) pendente(s)</p>' +
+    '<div class="seg" style="margin:12px 0 4px"><button data-mtab="usuarios" class="on-blue">Usuários</button><button data-mtab="chaves">Chaves</button><button data-mtab="solicitacoes">Solicitações</button><button data-mtab="sessoes">Sessões</button><button data-mtab="registro">Registro</button></div>' +
+    '<div id="mtab-usuarios"><div class="sec" style="border-top:0;margin-top:0;padding-top:8px"><h3>Usuários</h3>' +
+    '<div class="field"><label>Buscar</label><input id="muSearch" placeholder="Nome ou login…" /></div><div id="muList"></div>' +
+    '<div class="sec"><h3>Novo usuário</h3>' +
+    '<div class="field"><label>Nome</label><input id="muNome" /></div>' +
+    '<div class="field"><label>Login</label><input id="muLogin" /></div>' +
+    '<div class="field"><label>Papel</label><select id="muPapel"><option value="editor">editor — cria e edita projetos</option><option value="visualizador">visualizador — só vê</option><option value="master">master — controla tudo</option></select></div>' +
+    '<div class="row"><button class="btn-blue" id="muCreate">Criar usuário</button></div><div id="muCode"></div></div></div></div>' +
+    '<div id="mtab-chaves" style="display:none"><div class="sec" style="border-top:0;margin-top:0;padding-top:8px"><h3>Chaves do sistema</h3>' +
+    '<p class="small">As chaves ficam só no servidor. Você habilita para cada usuário abaixo — eles nunca veem os valores.</p>' +
+    '<div class="field"><label>Chave de IA — endereço (URL)</label><input id="skIaUrl" placeholder="https://…" /></div>' +
+    '<div class="field"><label>Chave de IA</label><input id="skIaKey" type="password" autocomplete="off" /></div>' +
+    '<div class="field"><label>GitHub do sistema (token reserva)</label><input id="skGithub" type="password" autocomplete="off" /></div>' +
+    '<div class="field"><label>Deploy do sistema (chave reserva)</label><input id="skDeploy" type="password" autocomplete="off" /></div>' +
+    '<div class="row"><button class="btn-blue" id="skSave">Salvar chaves</button></div>' +
+    '<div class="sec"><h3>Quem pode usar</h3><div id="skUsers"></div></div></div></div>' +
+    '<div id="mtab-solicitacoes" style="display:none"><div class="sec" style="border-top:0;margin-top:0;padding-top:8px"><h3>Solicitações de acesso</h3><div id="mrList"></div></div></div>' +
+    '<div id="mtab-sessoes" style="display:none"><div class="sec" style="border-top:0;margin-top:0;padding-top:8px"><h3>Sessões ativas</h3><div id="msList"></div><div class="row"><button class="btn-red" id="msRevokeAll">Encerrar todas (menos a minha)</button></div></div></div>' +
+    '<div id="mtab-registro" style="display:none"><div class="sec" style="border-top:0;margin-top:0;padding-top:8px"><h3>Registro de acessos</h3><div id="mlList"></div></div></div>' +
+    '<div class="row"><button onclick="closeModal()">Fechar</button></div>');
+  document.querySelectorAll('[data-mtab]').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-mtab]').forEach(x => x.classList.toggle('on-blue', x === b));
+    for (const t of ['usuarios', 'chaves', 'solicitacoes', 'sessoes', 'registro']) $('mtab-' + t).style.display = t === b.dataset.mtab ? 'block' : 'none';
+    if (b.dataset.mtab === 'chaves') loadMasterKeys();
+    if (b.dataset.mtab === 'solicitacoes') loadMasterRequests();
+    if (b.dataset.mtab === 'sessoes') loadMasterSessions();
+    if (b.dataset.mtab === 'registro') loadMasterLog();
+  }));
+  const papelChip = u => '<span class="qchip">' + (u.papel === 'master' ? '👑 master' : u.papel) + '</span>';
+  const renderUsers = () => {
+    const q = ($('muSearch').value || '').toLowerCase();
+    const list = users.filter(u => !q || u.nome.toLowerCase().includes(q) || u.login.toLowerCase().includes(q));
+    $('muList').innerHTML = list.map(u =>
+      '<div class="conn-item"><div class="grow"><b>' + esc(u.nome) + '</b> @' + esc(u.login) + ' ' + papelChip(u) + '<br><span class="small">' + (u.bloqueado ? '⛔ bloqueado' : 'ativo') + (u.ultimoAcesso ? ' · último acesso ' + new Date(u.ultimoAcesso).toLocaleString('pt-BR') : ' · nunca entrou') + '</span></div>' +
+      '<select data-papel="' + u.id + '"><option value="editor"' + (u.papel === 'editor' ? ' selected' : '') + '>editor</option><option value="visualizador"' + (u.papel === 'visualizador' ? ' selected' : '') + '>visualizador</option><option value="master"' + (u.papel === 'master' ? ' selected' : '') + '>master</option></select>' +
+      '<button data-block="' + u.id + '">' + (u.bloqueado ? 'Desbloquear' : 'Bloquear') + '</button>' +
+      '<button data-viewas="' + u.id + '">Ver como</button>' +
+      '<button data-reset="' + u.id + '">Resetar senha</button>' +
+      '<button class="btn-red" data-deluser="' + u.id + '">Excluir</button></div>').join('') || '<p class="small">Nenhum usuário encontrado.</p>';
+    document.querySelectorAll('[data-papel]').forEach(sel => sel.addEventListener('change', async () => {
+      try { const r = await api('POST', 'api/master/users/' + sel.dataset.papel, { papel: sel.value }); toast(r.message); openMaster(); } catch(e){ toast(e.message, true); openMaster(); }
+    }));
+    document.querySelectorAll('[data-block]').forEach(b => b.addEventListener('click', async () => {
+      const u = users.find(x => x.id === Number(b.dataset.block));
+      try { const r = await api('POST', 'api/master/users/' + b.dataset.block + '/block', { bloquear: !(u && u.bloqueado) }); toast(r.message); openMaster(); } catch(e){ toast(e.message, true); }
+    }));
+    document.querySelectorAll('[data-viewas]').forEach(b => b.addEventListener('click', () => {
+      const u = users.find(x => x.id === Number(b.dataset.viewas));
+      if (u) enterViewAs(u);
+    }));
+    document.querySelectorAll('[data-reset]').forEach(b => b.addEventListener('click', async () => {
+      try { const r = await api('POST', 'api/master/users/' + b.dataset.reset + '/reset-password', {}); $('muCode').innerHTML = '<p class="small">Código temporário (mostra uma vez):</p><div class="code-big">' + esc(r.tempCode) + '</div><div class="row"><button id="muCodeCopy">Copiar código</button></div>'; $('muCodeCopy').addEventListener('click', () => copyText(r.tempCode)); }
+      catch(e){ toast(e.message, true); }
+    }));
+    document.querySelectorAll('[data-deluser]').forEach(b => b.addEventListener('click', async () => {
+      const u = users.find(x => x.id === Number(b.dataset.deluser));
+      if (!confirm('Excluir o usuário ' + (u ? u.nome : '') + '? Os projetos dele continuam no sistema.')) return;
+      try { const r = await api('DELETE', 'api/master/users/' + b.dataset.deluser, {}); toast(r.message); openMaster(); } catch(e){ toast(e.message, true); }
+    }));
+  };
+  renderUsers();
+  $('muSearch').addEventListener('input', renderUsers);
+  $('muCreate').addEventListener('click', async () => {
+    try {
+      const r = await api('POST', 'api/master/users', { nome: $('muNome').value, login: $('muLogin').value, papel: $('muPapel').value });
+      toast(r.message);
+      $('muCode').innerHTML = '<p class="small">Código temporário de @' + esc(r.user.login) + ' (mostra uma vez):</p><div class="code-big">' + esc(r.tempCode) + '</div><div class="row"><button id="muCodeCopy">Copiar código</button></div>';
+      $('muCodeCopy').addEventListener('click', () => copyText(r.tempCode));
+      users.push(r.user); renderUsers();
+    } catch(e){ toast(e.message, true); }
+  });
+  $('msRevokeAll').addEventListener('click', async () => {
+    try { const r = await api('POST', 'api/master/sessions/revoke', { todas: true }); toast(r.message); loadMasterSessions(); } catch(e){ toast(e.message, true); }
+  });
+}
+async function loadMasterKeys(){
+  const box = $('skUsers'); if (!box) return;
+  let r;
+  try { r = await api('GET', 'api/master/keys'); } catch(e){ box.innerHTML = '<p class="small">' + esc(e.message) + '</p>'; return; }
+  $('skIaUrl').value = r.systemKeys.iaUrl || '';
+  $('skIaKey').placeholder = r.systemKeys.iaKeyMascarada ? 'Salva (' + r.systemKeys.iaKeyMascarada + ') — cola uma nova para trocar' : 'Cola a chave de IA';
+  $('skGithub').placeholder = r.systemKeys.githubMascarado ? 'Salvo (' + r.systemKeys.githubMascarado + (r.systemKeys.githubLogin ? ' · @' + r.systemKeys.githubLogin : '') + ') — cola um novo para trocar' : 'Cola o token do GitHub do sistema';
+  $('skDeploy').placeholder = r.systemKeys.deployMascarado ? 'Salva (' + r.systemKeys.deployMascarado + ') — cola uma nova para trocar' : 'Cola a chave do Deploy do sistema';
+  box.innerHTML = r.users.map(u =>
+    '<div class="conn-item"><div class="grow"><b>' + esc(u.nome) + '</b> @' + esc(u.login) + ' <span class="small">' + u.papel + ' · IA este mês: ' + u.uso.ia + ' uso(s) · ' + u.uso.pedidos + ' pedido(s)</span><br>' +
+    '<label class="small"><input type="checkbox" data-kia="' + u.id + '"' + (u.chaves.ia ? ' checked' : '') + ' /> IA</label> ' +
+    '<label class="small"><input type="checkbox" data-kgh="' + u.id + '"' + (u.chaves.github ? ' checked' : '') + ' /> GitHub</label> ' +
+    '<label class="small"><input type="checkbox" data-kdep="' + u.id + '"' + (u.chaves.deploy ? ' checked' : '') + ' /> Deploy</label> ' +
+    '<label class="small">Limite IA/mês <input type="number" min="0" data-klim="' + u.id + '" value="' + u.chaves.iaLimite + '" style="width:70px" /></label></div>' +
+    '<button data-ksave="' + u.id + '">Salvar</button></div>').join('') || '<p class="small">Nenhum usuário ainda.</p>';
+  $('skSave').addEventListener('click', async () => {
+    try {
+      const r2 = await api('POST', 'api/master/keys', { iaUrl: $('skIaUrl').value, iaKey: $('skIaKey').value, githubToken: $('skGithub').value, deployToken: $('skDeploy').value });
+      toast(r2.message); loadMasterKeys();
+    } catch(e){ toast(e.message, true); }
+  });
+  document.querySelectorAll('[data-ksave]').forEach(b => b.addEventListener('click', async () => {
+    const id = b.dataset.ksave;
+    try {
+      const r2 = await api('POST', 'api/master/users/' + id + '/keys', { ia: document.querySelector('[data-kia="' + id + '"]').checked, github: document.querySelector('[data-kgh="' + id + '"]').checked, deploy: document.querySelector('[data-kdep="' + id + '"]').checked, iaLimite: Number(document.querySelector('[data-klim="' + id + '"]').value) || 0 });
+      toast(r2.message); loadMasterKeys();
+    } catch(e){ toast(e.message, true); }
+  }));
+}
+async function loadMasterRequests(){
+  const box = $('mrList'); if (!box) return;
+  try {
+    const r = await api('GET', 'api/master/requests');
+    box.innerHTML = r.requests.map(x =>
+      '<div class="conn-item"><div class="grow"><b>' + esc(x.nome) + '</b> · ' + esc(x.contato) + '<br><span class="small">' + esc(x.mensagem || '') + '<br>' + new Date(x.criadoEm).toLocaleString('pt-BR') + ' · ' + x.status + (x.nota ? ' · ' + esc(x.nota) : '') + '</span><div data-reqbox="' + x.id + '"></div></div>' +
+      (x.status === 'pendente' ? '<button class="btn-blue" data-approve="' + x.id + '">Aprovar</button><button data-reject="' + x.id + '">Recusar</button>' : '') + '</div>').join('') || '<p class="small">Nenhuma solicitação ainda.</p>';
+    document.querySelectorAll('[data-approve]').forEach(b => b.addEventListener('click', async () => {
+      try {
+        const r2 = await api('POST', 'api/master/requests/' + b.dataset.approve + '/approve', {});
+        const slot = document.querySelector('[data-reqbox="' + b.dataset.approve + '"]');
+        slot.innerHTML = '<p class="small">Login: <b>@' + esc(r2.user.login) + '</b> · código temporário (mostra uma vez):</p><div class="code-big">' + esc(r2.tempCode) + '</div><div class="row"><button data-copycode="' + esc(r2.tempCode) + '">Copiar código</button></div>';
+        slot.querySelector('[data-copycode]').addEventListener('click', () => copyText(r2.tempCode));
+        toast(r2.message); refreshMasterBadge();
+      } catch(e){ toast(e.message, true); }
+    }));
+    document.querySelectorAll('[data-reject]').forEach(b => b.addEventListener('click', () => {
+      const slot = document.querySelector('[data-reqbox="' + b.dataset.reject + '"]');
+      slot.innerHTML = '<div class="field"><label>Motivo (opcional)</label><input data-rejnota="' + b.dataset.reject + '" /></div><div class="row"><button class="btn-red" data-rejgo="' + b.dataset.reject + '">Confirmar recusa</button></div>';
+      slot.querySelector('[data-rejgo]').addEventListener('click', async () => {
+        try { const r2 = await api('POST', 'api/master/requests/' + b.dataset.reject + '/reject', { nota: slot.querySelector('[data-rejnota]').value }); toast(r2.message); loadMasterRequests(); refreshMasterBadge(); }
+        catch(e){ toast(e.message, true); }
+      });
+    }));
+  } catch(e){ box.innerHTML = '<p class="small">' + esc(e.message) + '</p>'; }
+}
+async function loadMasterSessions(){
+  const box = $('msList'); if (!box) return;
+  try {
+    const r = await api('GET', 'api/master/sessions');
+    box.innerHTML = r.sessions.map(s =>
+      '<div class="conn-item"><div class="grow"><b>' + esc(s.usuario ? s.usuario.nome : '—') + '</b> @' + esc(s.usuario ? s.usuario.login : '') + (s.atual ? ' (esta sessão)' : '') + '<br><span class="small">desde ' + (s.desde ? new Date(s.desde).toLocaleString('pt-BR') : '—') + ' · IP ' + esc(s.ip) + '</span></div>' +
+      (s.atual ? '' : '<button class="btn-red" data-revoke="' + s.sid + '">Encerrar</button>') + '</div>').join('') || '<p class="small">Nenhuma sessão ativa.</p>';
+    document.querySelectorAll('[data-revoke]').forEach(b => b.addEventListener('click', async () => {
+      try { const r2 = await api('POST', 'api/master/sessions/revoke', { sid: b.dataset.revoke }); toast(r2.message); loadMasterSessions(); } catch(e){ toast(e.message, true); }
+    }));
+  } catch(e){ box.innerHTML = '<p class="small">' + esc(e.message) + '</p>'; }
+}
+async function loadMasterLog(){
+  const box = $('mlList'); if (!box) return;
+  try {
+    const r = await api('GET', 'api/master/log');
+    box.innerHTML = r.log.map(l => '<div class="small" style="padding:7px 0;border-bottom:1px solid var(--line)">' + new Date(l.ts).toLocaleString('pt-BR') + ' · <b>' + esc(l.tipo) + '</b> ' + esc(l.login || '') + ' — ' + esc(l.detalhe || '') + '</div>').join('') || '<p class="small">Sem registros ainda.</p>';
+  } catch(e){ box.innerHTML = '<p class="small">' + esc(e.message) + '</p>'; }
+}
+async function openShare(){
+  if (!state.project) return;
+  const p = state.project;
+  let users = [];
+  try { const r = await api('GET', 'api/users'); users = r.users.filter(u => u.id !== state.user.id && u.id !== p.ownerId); } catch(e){ toast(e.message, true); return; }
+  const sharesHtml = (p.compartilhadoCom || []).map(c => {
+    const u = users.find(x => x.id === c.userId);
+    return '<div class="conn-item"><div class="grow"><b>' + esc(u ? u.nome : ('usuário ' + c.userId)) + '</b> <span class="small">(' + (c.nivel === 'editar' ? 'pode editar' : 'só ver') + ')</span></div><button class="btn-red" data-unshare="' + c.userId + '">Remover</button></div>';
+  }).join('') || '<p class="small">Ainda não compartilhado com ninguém.</p>';
+  openModal(modalHead('👥 Compartilhar — ' + p.name) +
+    '<div class="field"><label>Usuário</label><select id="shUser">' + users.map(u => '<option value="' + u.id + '">' + esc(u.nome) + ' (@' + esc(u.login) + ')</option>').join('') + '</select></div>' +
+    '<div class="field"><label>Nível</label><select id="shNivel"><option value="editar">editar — pode mudar o projeto</option><option value="ver">ver — só visualiza</option></select></div>' +
+    '<div class="row"><button class="btn-blue" id="shGo">Compartilhar</button></div>' +
+    '<div class="sec"><h3>Quem já tem acesso</h3>' + sharesHtml + '</div>' +
+    '<div class="row"><button onclick="closeModal()">Fechar</button></div>');
+  $('shGo').addEventListener('click', async () => {
+    try { const r = await api('POST', 'api/projects/' + p.id + '/share', { userId: Number($('shUser').value), nivel: $('shNivel').value }); state.project = r.project; renderProjInfo(); toast(r.message); openShare(); }
+    catch(e){ toast(e.message, true); }
+  });
+  document.querySelectorAll('[data-unshare]').forEach(b => b.addEventListener('click', async () => {
+    try { const r = await api('DELETE', 'api/projects/' + p.id + '/share', { userId: Number(b.dataset.unshare) }); state.project = r.project; renderProjInfo(); toast(r.message); openShare(); }
+    catch(e){ toast(e.message, true); }
+  }));
+}
+async function openPublish(){
+  if (!state.project) return;
+  const p = state.project;
+  let d = state.deploy || {};
+  try { d = await loadDeployStatus(); } catch(_){}
+  let g = state.git || {};
+  try { g = await loadGitStatus(); } catch(_){}
+  const last = p.deploy;
+  const hist = (p.deployHistory || []).map(x => '<div class="small">• ' + esc(x.slug) + ' · v' + x.versao + ' · ' + new Date(x.publicadoEm).toLocaleString('pt-BR') + (x.url ? ' · <a href="' + esc(x.url) + '" target="_blank" rel="noopener" style="color:var(--cyan)">abrir</a>' : '') + '</div>').join('');
+  const testePane =
+    '<div class="sec" style="border-top:0;margin-top:0;padding-top:8px"><h3>Publicar agora (teste grátis no Deploy)</h3>' +
+    '<p class="small">Publica o site na hora, sem chave: ele entra no ar em meusite.localapp.online/&lt;nome&gt;/. Sites estáticos, até 10 MB.</p>' +
+    '<div class="field"><label>Nome do site (letras minúsculas, números e hífen)</label><input id="pubNomeTeste" value="' + esc((state.user && state.user.papel !== 'master' ? state.user.login + '-' : '') + (p.slug || '')) + '" /></div>' +
+    '<div class="row"><button class="btn-blue" id="pubTesteGo">Publicar agora (teste grátis)</button></div>' +
+    '<p class="small">1 site de teste ativo por conexão — para vários sites, conecte sua chave do Deploy.</p><div id="pubTesteResult"></div></div>';
+  const deployPane = testePane + (d.conectado ?
+    '<div class="sec"><h3>Publicar com sua chave do Deploy</h3>' +
+    '<div class="field"><label>Nome do site no Deploy</label><input id="pubNome" value="' + esc((last && last.slug) || ((state.user && state.user.papel !== 'master' ? state.user.login + '-' : '') + (p.slug || ''))) + '" /></div>' +
+    (last ? '<p class="small">Última publicação: <b>' + esc(last.slug) + '</b> · versão v' + last.versao + ' · ' + new Date(last.publicadoEm).toLocaleString('pt-BR') + (last.url ? '<br>Site: <a href="' + esc(last.url) + '" target="_blank" rel="noopener" style="color:var(--cyan)">' + esc(last.url) + '</a>' : '') + '</p>' : '<p class="small">Este projeto ainda não foi publicado no Deploy.</p>') +
+    '<div class="row"><button class="btn-blue" id="pubDeployGo">Publicar no Deploy</button></div><div id="pubResult"></div>' +
+    (hist ? '<div class="sec"><h3>Histórico de publicações</h3>' + hist + '</div>' : '') + '</div>'
+    :
+    '<div class="sec"><h3>Publicar com sua chave do Deploy</h3>' +
+    '<p class="small">O Deploy ainda não está conectado com chave. Conecta uma vez e depois publica direto daqui, sem o limite do teste.</p>' +
+    '<div class="row"><button class="btn-blue" id="pubConnectDeploy">Conectar o Deploy</button></div>' +
+    '<p class="small">Enquanto isso, você pode baixar o ZIP ou publicar no GitHub nas outras abas.</p></div>');
+  openModal(modalHead('🚀 Publicar — ' + p.name) +
+    '<div class="seg" style="margin-bottom:6px"><button data-ptab="deploy" class="on-blue">Automatiza Deploy</button><button data-ptab="github">GitHub</button><button data-ptab="zip">Baixar ZIP</button></div>' +
+    '<div id="ptab-deploy">' + deployPane + '</div>' +
+    '<div id="ptab-github" style="display:none"><div class="sec" style="border-top:0;margin-top:0;padding-top:8px">' +
+    '<p class="small">' + (g.conectado ? 'GitHub conectado como <b>@' + esc(g.login || '') + '</b>.' : 'GitHub ainda não conectado.') + '</p>' +
+    '<div class="row"><button class="btn-blue" id="pubGithubGo">Publicar no GitHub</button><button id="pubGithubAuth">Autenticação Git</button><button id="pubGithubClaude">Publicar pela Muse</button></div></div></div>' +
+    '<div id="ptab-zip" style="display:none"><div class="sec" style="border-top:0;margin-top:0;padding-top:8px">' +
+    '<div class="row"><a href="api/github/zip?projectId=' + p.id + '"><button class="btn-blue">⬇ Baixar ZIP do projeto</button></a><button id="pubCopyCli">Copiar comandos CLI</button></div>' +
+    '<pre style="margin-top:10px">' + esc(cliCommands()) + '</pre></div></div>' +
+    '<div class="row"><button onclick="closeModal()">Fechar</button></div>');
+  document.querySelectorAll('[data-ptab]').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-ptab]').forEach(x => x.classList.toggle('on-blue', x === b));
+    for (const t of ['deploy', 'github', 'zip']) $('ptab-' + t).style.display = t === b.dataset.ptab ? 'block' : 'none';
+  }));
+  const connectBtn = $('pubConnectDeploy');
+  if (connectBtn) connectBtn.addEventListener('click', () => openSettings('deploy'));
+  const renderFallback = (box, r) => {
+    const fb = r.fallback || {};
+    box.innerHTML = '<div class="sec"><h3>Não deu para publicar direto</h3><p class="small">' + esc(r.message || 'O Deploy recusou.') + '</p>' +
+      '<p class="small" style="margin-top:8px">Publica pelo caminho manual:</p><ol class="small" style="margin:8px 0 8px 18px;line-height:1.9">' + (fb.passos || []).map(s => '<li>' + esc(s) + '</li>').join('') + '</ol>' +
+      '<div class="row"><a href="' + esc(fb.zipUrl || ('api/github/zip?projectId=' + p.id)) + '"><button class="btn-blue">⬇ Baixar ZIP</button></a>' +
+      '<a href="' + esc(fb.deployUrl || '') + '" target="_blank" rel="noopener"><button>Abrir o Deploy</button></a>' +
+      '<button class="pubFbGithub">Publicar no GitHub para o Deploy puxar</button></div></div>';
+    box.querySelector('.pubFbGithub').addEventListener('click', async () => {
+      try { const gr = await api('POST', 'api/github/publish', { projectId: p.id }); toast('Publicado no GitHub ✓ ' + gr.repoUrl + ' — agora puxa no Deploy.'); }
+      catch(e){ toast(e.message, true); }
+    });
+  };
+  $('pubTesteGo').addEventListener('click', async () => {
+    const nome = $('pubNomeTeste').value.trim().toLowerCase();
+    if (!/^[a-z0-9-]+$/.test(nome)) { toast('O nome só pode ter letras minúsculas, números e hífen.', true); $('pubNomeTeste').focus(); return; }
+    const b = $('pubTesteGo'); b.disabled = true; b.textContent = 'Publicando…';
+    try {
+      const r = await api('POST', 'api/deploy/teste-publicar', { projectId: p.id, nome });
+      if (r.ok) {
+        state.project = r.project; renderProjInfo();
+        $('pubTesteResult').innerHTML = '<p class="small" style="font-size:14px;margin-top:10px">' + esc(r.message) + '</p><div class="row">' +
+          '<a href="' + esc(r.abrirSite || '') + '" target="_blank" rel="noopener"><button class="btn-green">Abrir site</button></a>' +
+          '<a href="' + esc(r.abrirDeploy || '') + '" target="_blank" rel="noopener"><button>Abrir no Deploy</button></a></div>';
+        toast('Site no ar ✓');
+      } else if (r.nomeEmUso || r.nomeInvalido) {
+        toast(r.message, true); $('pubNomeTeste').focus(); $('pubNomeTeste').select();
+      } else {
+        renderFallback($('pubTesteResult'), r);
+      }
+    } catch(e){ toast(e.message, true); }
+    b.disabled = false; b.textContent = 'Publicar agora (teste grátis)';
+  });
+  const goBtn = $('pubDeployGo');
+  if (goBtn) goBtn.addEventListener('click', async () => {
+    goBtn.disabled = true; goBtn.textContent = 'Publicando…';
+    try {
+      const r = await api('POST', 'api/deploy/publish', { projectId: p.id, nome: $('pubNome').value });
+      if (r.ok) {
+        state.project = r.project; renderProjInfo();
+        $('pubResult').innerHTML = '<p class="small" style="font-size:14px;margin-top:10px">' + esc(r.message) + '</p><div class="row">' +
+          (r.abrirSite ? '<a href="' + esc(r.abrirSite) + '" target="_blank" rel="noopener"><button class="btn-green">Abrir site</button></a>' : '') +
+          '<a href="' + esc(r.abrirDeploy || '') + '" target="_blank" rel="noopener"><button>Abrir no Deploy</button></a></div>';
+        toast('Publicado no Deploy ✓');
+      } else {
+        const fb = r.fallback || {};
+        $('pubResult').innerHTML = '<div class="sec"><h3>Não deu para publicar direto</h3><p class="small">' + esc(r.message || 'O Deploy recusou.') + '</p>' +
+          '<p class="small" style="margin-top:8px">Publica pelo caminho manual:</p><ol class="small" style="margin:8px 0 8px 18px;line-height:1.9">' + (fb.passos || []).map(s => '<li>' + esc(s) + '</li>').join('') + '</ol>' +
+          '<div class="row"><a href="' + esc(fb.zipUrl || ('api/github/zip?projectId=' + p.id)) + '"><button class="btn-blue">⬇ Baixar ZIP</button></a>' +
+          '<a href="' + esc(fb.deployUrl || '') + '" target="_blank" rel="noopener"><button>Abrir o Deploy</button></a>' +
+          '<button id="pubFbGithub">Publicar no GitHub para o Deploy puxar</button></div></div>';
+        $('pubFbGithub').addEventListener('click', async () => {
+          try { const gr = await api('POST', 'api/github/publish', { projectId: p.id }); toast('Publicado no GitHub ✓ ' + gr.repoUrl + ' — agora puxa no Deploy.'); }
+          catch(e){ toast(e.message, true); }
+        });
+      }
+    } catch(e){ toast(e.message, true); }
+    goBtn.disabled = false; goBtn.textContent = 'Publicar no Deploy';
+  });
+  $('pubGithubGo').addEventListener('click', async () => {
+    const b = $('pubGithubGo'); b.disabled = true; b.textContent = 'Publicando…';
+    try { const r = await api('POST', 'api/github/publish', { projectId: p.id }); toast('Publicado ✓ ' + r.repoUrl); await loadGitStatus(); await refreshFromServer(false); }
+    catch(e){ toast(e.message, true); }
+    b.disabled = false; b.textContent = 'Publicar no GitHub';
+  });
+  $('pubGithubAuth').addEventListener('click', openSync);
+  $('pubGithubClaude').addEventListener('click', async () => {
     try { await api('POST', 'api/github/pedido', { projectId: p.id }); closeModal(); await refreshFromServer(true); toast('Pedido de publicação na fila para a Muse ✓'); }
     catch(e){ toast(e.message, true); }
   });
-  $('syCopyCli').addEventListener('click', () => copyText(cliCommands()));
+  $('pubCopyCli').addEventListener('click', () => copyText(cliCommands()));
 }
+$('btnPublish').addEventListener('click', openPublish);
+$('btnShare').addEventListener('click', openShare);
+$('btnViewLink').addEventListener('click', openViewLink);
+$('btnBell').addEventListener('click', openNotifications);
+$('viewAsExit').addEventListener('click', exitViewAs);
 $('btnSync').addEventListener('click', openSync);
 $('btnGithub').addEventListener('click', openSync);
 $('btnConnect').addEventListener('click', () => openSettings('conexao'));
@@ -743,23 +1456,44 @@ async function openSettings(focus){
   const conns = state.connections.map(c =>
     '<div class="conn-item"><div class="grow"><b>' + esc(c.nome) + '</b> <span class="small">(' + esc(c.tipo) + ')</span><br><span class="small">' + esc(c.url || '') + ' ' + esc(c.chaveMascarada || '') + '</span></div>' +
     '<button data-test="' + c.id + '">Testar</button><button class="btn-red" data-del="' + c.id + '">Excluir</button></div>').join('') || '<p class="small">Nenhuma conexão ainda.</p>';
-  openModal(modalHead('⚙ Configurações') +
-    '<div class="sec" id="sec-conexao" style="border-top:0;margin-top:0;padding-top:0"><h3>Conectar com a Muse</h3>' +
+  const isMaster = !!(state.user && state.user.papel === 'master');
+  const profileSec = '<div class="sec" style="border-top:0;margin-top:0;padding-top:0"><h3>Minha conta</h3>' +
+    '<p class="small">' + esc(state.user ? state.user.nome + ' (@' + state.user.login + ') · ' + state.user.papel : '') + '</p>' +
+    '<div class="field"><label>Nome</label><input id="pfNome" value="' + esc(state.user ? state.user.nome : '') + '" /></div>' +
+    '<div class="field"><label>Login</label><input id="pfLogin" value="' + esc(state.user ? state.user.login : '') + '" /></div>' +
+    '<div class="row"><button id="pfSave">Salvar perfil</button></div></div>' +
+    '<div class="sec" id="sec-minhas-chaves"><h3>Chaves habilitadas para você</h3><p class="small" id="myKeysTxt">Carregando…</p>' +
+    (isMaster ? '' : '<div class="field"><label>Meu token do GitHub</label><input id="myGhToken" type="password" autocomplete="off" /></div><div class="row"><button id="myGhSave">Salvar e testar meu GitHub</button></div>' +
+    '<div class="field"><label>Minha chave do Deploy</label><input id="myDepToken" type="password" autocomplete="off" /></div><div class="row"><button id="myDepSave">Salvar minha chave do Deploy</button></div>') + '</div>' +
+    (isMaster ? '<div class="sec" id="sec-master"><h3>👑 Área Master</h3><p class="small" id="masterCountsTxt">Usuários, solicitações de acesso, sessões e registro.</p><div class="row"><button class="btn-blue" id="masterOpen">Abrir Área Master</button></div></div>'
+      : '<div class="sec"><p class="small">As configurações do sistema (chaves, conexões e atualização) são da master.</p></div>');
+  openModal(modalHead('⚙ Configurações') + profileSec +
+    '<div class="sec" id="sec-conexao"><h3>Conectar com a Muse</h3>' +
     '<p class="small" id="connStatusTxt"></p>' +
     '<div class="code-big" id="connCode">PRISMA-••••••</div>' +
     '<div class="field" style="margin-top:10px"><label>Código de conexão (cola no chat da Muse)</label><input id="connToken" readonly placeholder="Toca em Mostrar código" /></div>' +
     '<div class="row"><button class="btn-blue" id="connReveal">Mostrar código</button><button id="connCopy">Copiar código</button><button id="connRotate">Gerar código novo</button></div>' +
     '<p class="small">Depois de colar o código no chat, tudo que você pedir lá ou aqui no painel volta aplicado no preview, um pedido por vez.</p></div>' +
-    '<div class="sec"><h3>Atualização</h3><p class="small">PrismaStudio Server v' + esc(s.versao || '') + '</p><p class="small" id="updTxt"></p>' +
+    '<div class="sec" id="sec-atualizacao"><h3>Atualização</h3><p class="small">PrismaStudio Server v' + esc(s.versao || '') + '</p><p class="small" id="updTxt"></p>' +
     '<div class="row"><button id="updCheck">🔄 Verificar atualização</button><button class="btn-green" id="updApply" disabled>⬇ Atualizar agora</button>' +
     '<label class="small"><input type="checkbox" id="updAuto" ' + (s.autoUpdate ? 'checked' : '') + ' /> Atualizar sozinho</label></div></div>' +
-    '<div class="sec"><h3>GitHub</h3>' +
+    '<div class="sec" id="sec-github"><h3>GitHub</h3>' +
     '<div class="field"><label>Token do GitHub (fica só no servidor' + (s.githubTokenMascarado ? ' — salvo: ' + esc(s.githubTokenMascarado) : '') + ')</label><input id="ghToken" type="password" placeholder="ghp_…" autocomplete="off" /></div>' +
     '<div class="row"><button id="ghTokenSave">Salvar token</button></div>' +
     '<div class="field"><label>Usuário</label><input id="ghUser" value="' + esc(p.githubUser || '') + '" placeholder="seu-usuario" /></div>' +
     '<div class="field"><label>Repositório</label><input id="ghRepo" value="' + esc(p.githubRepo || '') + '" placeholder="' + esc(p.slug || 'meu-projeto') + '" /></div>' +
     '<div class="field"><label>Branch</label><input id="ghBranch" value="' + esc(p.githubBranch || 'main') + '" /></div>' +
     '<div class="row"><button id="ghSave">Salvar GitHub do projeto</button></div></div>' +
+    '<div class="sec" id="sec-deploy"><h3>Automatiza Deploy</h3>' +
+    '<p class="small" id="depStatusTxt"></p>' +
+    '<div class="field"><label>URL do Deploy</label><input id="depUrl" placeholder="https://automatizasolucao.com.br" /></div>' +
+    '<div class="field"><label>Chave/token de acesso (mascarada, só no servidor)</label><input id="depToken" type="password" placeholder="••••••••" autocomplete="off" /></div>' +
+    '<div class="field"><label>Endereço de publicação</label><input id="depEndpoint" placeholder="/api/sites/import" /></div>' +
+    '<div class="row"><button id="depSave">Salvar Deploy</button><button class="btn-blue" id="depTest">Testar conexão</button></div>' +
+    '<p class="small" id="depTestTxt"></p></div>' +
+    '<div class="sec" id="sec-melhorias"><h3>💡 Melhorias do PrismaStudio</h3>' +
+    '<p class="small">Melhorias do PrismaStudio — peça mudanças no sistema. A Muse constrói, publica a atualização e você aplica aqui na ⚙, um pedido por vez.</p>' +
+    '<div class="row"><button class="btn-blue" id="melOpen">Abrir chat de melhorias</button></div></div>' +
     '<div class="sec" id="sec-conexoes"><h3>Conexões</h3>' + conns +
     '<div class="field"><label>Nome</label><input id="cnNome" placeholder="Ex.: Minha API" /></div>' +
     '<div class="field"><label>Tipo</label><select id="cnTipo"><option value="api">API REST</option><option value="github">GitHub</option><option value="vercel">Vercel</option><option value="cli">CLI / OpenCode (servidor)</option><option value="outra">Outra API</option></select></div>' +
@@ -771,6 +1505,27 @@ async function openSettings(focus){
     '<div class="field"><label>Nova senha</label><input id="pwNova" type="password" autocomplete="new-password" /></div>' +
     '<div class="row"><button id="pwSave">Trocar senha</button></div></div>' +
     '<div class="row"><button onclick="closeModal()">Fechar</button></div>');
+  if (!isMaster) { for (const id of ['sec-conexao', 'sec-atualizacao', 'sec-github', 'sec-deploy', 'sec-melhorias', 'sec-conexoes']) { const el = $(id); if (el) el.style.display = 'none'; } }
+  api('GET', 'api/me/keys').then(r => {
+    const c = r.chaves;
+    $('myKeysTxt').textContent = 'IA ' + (c.ia ? '✓' : '—') + ' · GitHub ' + (c.github ? '✓' : '—') + ' · Deploy ' + (c.deploy ? '✓' : '—') + ' · uso de IA este mês: ' + r.uso.ia + (c.iaLimite ? ' de ' + c.iaLimite : '') + ' · pedidos: ' + r.uso.pedidos + (r.temGithubProprio ? ' · seu GitHub @' + r.githubLogin : '') + (r.temDeployProprio ? ' · sua chave do Deploy salva' : '');
+  }).catch(() => { $('myKeysTxt').textContent = 'Não consegui carregar suas chaves.'; });
+  if (!isMaster) {
+    $('myGhSave').addEventListener('click', async () => {
+      try { const r = await api('POST', 'api/me/github-token', { token: $('myGhToken').value }); toast(r.message); openSettings(); } catch(e){ toast(e.message, true); }
+    });
+    $('myDepSave').addEventListener('click', async () => {
+      try { const r = await api('POST', 'api/me/deploy-token', { token: $('myDepToken').value }); toast(r.message); openSettings(); } catch(e){ toast(e.message, true); }
+    });
+  }
+  $('pfSave').addEventListener('click', async () => {
+    try { const r = await api('POST', 'api/auth/profile', { nome: $('pfNome').value, login: $('pfLogin').value }); state.user = r.user; renderUserChip(); toast(r.message); }
+    catch(e){ toast(e.message, true); }
+  });
+  if (isMaster) {
+    api('GET', 'api/master/counts').then(r => { $('masterCountsTxt').textContent = r.counts.ativos + ' usuário(s) ativo(s) · ' + r.counts.solicitacoesPendentes + ' solicitação(ões) pendente(s).'; refreshMasterBadge(); }).catch(() => {});
+    $('masterOpen').addEventListener('click', openMaster);
+  }
   const connTxt = () => {
     const c = state.conexao || {};
     $('connStatusTxt').textContent = c.status === 'conectado' ? 'Status: Muse conectada ✓' : (c.status === 'aguardando' ? 'Status: código gerado — cola no chat da Muse para conectar.' : 'Status: ainda sem código — toca em Mostrar código.');
@@ -799,6 +1554,27 @@ async function openSettings(focus){
     catch(e){ toast(e.message, true); b.disabled = false; b.textContent = '⬇ Atualizar agora'; }
   });
   $('updAuto').addEventListener('change', async e => { try { await api('POST', 'api/update/auto', { enabled: e.target.checked }); toast(e.target.checked ? 'Atualização automática ligada' : 'Atualização automática desligada'); } catch(err){ toast(err.message, true); } });
+  $('melOpen').addEventListener('click', openMelhorias);
+  const depFill = async () => {
+    try {
+      const r = await api('GET', 'api/deploy/status');
+      state.deploy = r.deploy; renderDeployPill();
+      $('depUrl').value = r.deploy.url || '';
+      $('depEndpoint').value = r.deploy.endpoint || '/api/sites/import';
+      $('depStatusTxt').textContent = r.deploy.conectado ? 'Status: Deploy conectado · chave ' + r.deploy.tokenMascarado : 'Status: ainda não conectado — cola a chave de acesso do Deploy.';
+    } catch(_){}
+  };
+  depFill();
+  $('depSave').addEventListener('click', async () => {
+    try { const r = await api('POST', 'api/deploy/config', { url: $('depUrl').value, token: $('depToken').value, endpoint: $('depEndpoint').value }); state.deploy = r.deploy; renderDeployPill(); $('depToken').value = ''; toast(r.message); depFill(); }
+    catch(e){ toast(e.message, true); }
+  });
+  $('depTest').addEventListener('click', async () => {
+    const b = $('depTest'); b.disabled = true; b.textContent = 'Testando…';
+    try { await api('POST', 'api/deploy/config', { url: $('depUrl').value, token: $('depToken').value, endpoint: $('depEndpoint').value }); $('depToken').value = ''; const r = await api('POST', 'api/deploy/test', {}); $('depTestTxt').textContent = r.mensagem; depFill(); }
+    catch(e){ $('depTestTxt').textContent = e.message; }
+    b.disabled = false; b.textContent = 'Testar conexão';
+  });
   $('ghTokenSave').addEventListener('click', async () => {
     try { const r = await api('POST', 'api/settings/github-token', { token: $('ghToken').value }); toast(r.message); $('ghToken').value = ''; }
     catch(e){ toast(e.message, true); }
@@ -828,6 +1604,7 @@ async function openSettings(focus){
     catch(e){ toast(e.message, true); }
   });
   if (focus === 'conexoes') { const el = $('sec-conexoes'); if (el) el.scrollIntoView(); }
+  if (focus === 'deploy') { const el = $('sec-deploy'); if (el) el.scrollIntoView(); }
 }
 
 // ---------- abas mobile ----------
