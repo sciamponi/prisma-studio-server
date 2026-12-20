@@ -41,8 +41,11 @@ login continuam vindo do servidor, como sempre.
 
 ## Atualizar
 - **Pela engrenagem**: ⚙ → Atualização → Verificar atualização → Atualizar
-  agora. A pasta `data/` e o `.env` são preservados; o servidor reinicia
-  sozinho (com PM2/systemd/Deploy supervisionando o processo).
+  agora. A pasta `data/` e o `.env` são preservados e o servidor volta
+  sozinho em alguns segundos, sem precisar ativar o site de novo no
+  Deploy (o processo principal supervisiona a troca de versão por
+  dentro). A página do painel recarrega sozinha quando a versão nova
+  entra.
 - **Republicando**: publica a pasta nova por cima da mesma pasta/porta —
   `data/` continua intacta.
 

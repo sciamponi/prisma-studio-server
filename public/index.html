@@ -1643,7 +1643,26 @@ async function openSettings(focus){
   });
   $('updApply').addEventListener('click', async () => {
     const b = $('updApply'); b.disabled = true; b.textContent = 'Atualizando…';
-    try { const r = await api('POST', 'api/update/apply', {}); toast(r.message); closeModal(); }
+    try {
+      const r = await api('POST', 'api/update/apply', {});
+      toast(r.message);
+      b.textContent = 'Reiniciando…';
+      const alvo = r.nova || '';
+      const inicio = Date.now();
+      const conferir = async () => {
+        try {
+          const h = await api('GET', 'api/health');
+          if (h && h.versao && (!alvo || h.versao === alvo) && h.versao !== (s.versao || '')) {
+            toast('Atualizado para v' + h.versao + ' ✓ Recarregando…');
+            setTimeout(() => location.reload(), 800);
+            return;
+          }
+        } catch(e) {}
+        if (Date.now() - inicio < 60000) setTimeout(conferir, 1500);
+        else { toast('A atualização foi aplicada e o site volta sozinho. Se esta página não recarregar, espera um pouco e recarrega — não precisa ativar o site de novo.', true); b.disabled = false; b.textContent = '⬇ Atualizar agora'; }
+      };
+      setTimeout(conferir, 1500);
+    }
     catch(e){ toast(e.message, true); b.disabled = false; b.textContent = '⬇ Atualizar agora'; }
   });
   $('updAuto').addEventListener('change', async e => { try { await api('POST', 'api/update/auto', { enabled: e.target.checked }); toast(e.target.checked ? 'Atualização automática ligada' : 'Atualização automática desligada'); } catch(err){ toast(err.message, true); } });

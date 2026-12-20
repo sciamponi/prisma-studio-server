@@ -8,6 +8,58 @@ const crypto = require('node:crypto');
 const zlib = require('node:zlib');
 const dns = require('node:dns').promises;
 
+// ---------- supervisor: atualização sem derrubar o site ----------
+// O processo principal nunca termina numa atualização: ele supervisiona
+// um worker. Atualizar = o worker sai com o código 75 e o supervisor
+// sobe o worker novo (código novo do disco). Assim, quem supervisiona
+// por fora (Deploy, PM2, systemd) nunca vê o processo terminar — no
+// Deploy, processo terminado marca o site como "erro" e exige ativar
+// de novo na mão. Worker que cai por erro também volta sozinho, com
+// espera crescente; só desiste após várias quedas seguidas.
+const RESTART_EXIT_CODE = 75;
+if (require.main === module && process.env.PRISMA_WORKER !== '1' && process.env.PRISMA_NO_SUPERVISOR !== '1') {
+  const { spawn } = require('node:child_process');
+  let worker = null;
+  let stopping = false;
+  let rapidFails = 0;
+  let lastStart = 0;
+  function startWorker() {
+    lastStart = Date.now();
+    worker = spawn(process.execPath, [__filename], { env: Object.assign({}, process.env, { PRISMA_WORKER: '1' }), stdio: 'inherit' });
+    worker.on('error', (e) => { console.error('[prisma] falha ao subir o worker: ' + e.message); });
+    worker.on('exit', (code, signal) => {
+      if (stopping) { process.exit(code === null || code === undefined ? 0 : code); return; }
+      if (code === RESTART_EXIT_CODE) {
+        console.log('[prisma] atualização aplicada — subindo a versão nova sem derrubar o site');
+        setTimeout(startWorker, 300);
+        return;
+      }
+      if (Date.now() - lastStart > 30000) rapidFails = 0;
+      rapidFails++;
+      if (rapidFails > 5) {
+        console.error('[prisma] o worker caiu várias vezes seguidas — encerrando para o erro aparecer no supervisor externo');
+        process.exit(code || 1);
+        return;
+      }
+      const wait = Math.min(1000 * rapidFails, 5000);
+      console.error('[prisma] worker terminou (código ' + code + (signal ? ', sinal ' + signal : '') + ') — reiniciando em ' + wait + 'ms');
+      setTimeout(startWorker, wait);
+    });
+  }
+  function forwardStop(sig) {
+    stopping = true;
+    if (worker) {
+      try { worker.kill(sig); } catch (_) {}
+      const t = setTimeout(() => { try { worker.kill('SIGKILL'); } catch (_) {} process.exit(0); }, 2500);
+      if (t.unref) t.unref();
+    } else process.exit(0);
+  }
+  process.on('SIGTERM', () => forwardStop('SIGTERM'));
+  process.on('SIGINT', () => forwardStop('SIGINT'));
+  startWorker();
+  return;
+}
+
 const VERSION = '1.0.16';
 const APP_COLOR = '#a3e635'; // cor do app (lime do painel): as barras usam esta cor
 const ROOT = __dirname;
@@ -158,7 +210,7 @@ function maskIp(ip) {
 function makeSession(res, user, req) {
   const t = randHex(24);
   db.sessions[t] = { userId: user ? user.id : 0, exp: Date.now() + 30 * 24 * 3600 * 1000, criadoEm: Date.now(), ip: clientIp(req) };
-  saveDb();
+  saveDbNow(); // sessão gravada na hora: login sobrevive a reinício/atualização do worker
   res.setHeader('Set-Cookie', 'prisma_session=' + t + '; HttpOnly; Path=/; Max-Age=' + (30 * 24 * 3600) + '; SameSite=Lax');
 }
 function revokeUserSessions(userId) {
@@ -1131,8 +1183,8 @@ async function applyUpdate() {
   log('info', 'Atualizado para v' + chk.nova + ' — reiniciando');
   db.settings.pendingUpdateNotice = chk.nova;
   saveDbNow();
-  setTimeout(() => process.exit(0), 600);
-  return { ok: true, nova: chk.nova, message: 'Atualização aplicada ✓ O servidor está reiniciando — espera alguns segundos e recarrega a página.' };
+  setTimeout(() => process.exit(process.env.PRISMA_WORKER === '1' ? RESTART_EXIT_CODE : 0), 600);
+  return { ok: true, nova: chk.nova, message: 'Atualização aplicada ✓ O servidor está reiniciando e volta sozinho em alguns segundos — não precisa ativar o site de novo. A página recarrega sozinha quando a versão nova entrar.' };
 }
 
 // ---------- HTTP ----------
@@ -2200,6 +2252,7 @@ if (db.settings.pendingUpdateNotice && db.settings.pendingUpdateNotice === VERSI
   db.settings.pendingUpdateNotice = '';
   saveDbNow();
 }
+server.on('error', (e) => { console.error('[prisma] erro no servidor HTTP: ' + e.message); process.exit(1); });
 server.listen(PORT, () => {
   console.log('[prisma] PrismaStudio Server v' + VERSION + ' na porta ' + PORT + (BASE_PATH_ENV ? ' (base ' + BASE_PATH_ENV + ')' : ''));
   if (db.settings.autoUpdate) {
